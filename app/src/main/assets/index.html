@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<title>Inventory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:70px}
+header{background:#2563eb;color:#fff;padding:14px 16px;font-size:18px;font-weight:600;position:sticky;top:0;z-index:5}
+main{padding:12px;max-width:600px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5e1}
+nav button{flex:1;padding:12px 4px;border:0;background:none;font-size:13px;color:#64748b}
+nav button.on{color:#2563eb;font-weight:700;border-top:3px solid #2563eb}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+label{display:block;font-size:13px;margin:8px 0 3px;color:#475569}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.btn{padding:10px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;margin-top:10px}
+.btn.red{background:#dc2626}.btn.gray{background:#64748b}.btn.sm{padding:7px 10px;font-size:13px;margin:6px 6px 0 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.muted{color:#64748b;font-size:13px}
+.big{font-size:22px;font-weight:700}
+.low{color:#dc2626;font-weight:600}
+h3{margin:4px 0 8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header id="title">Products</header>
+<main id="app"></main>
+<nav>
+  <button data-t="products" class="on">📦 Products</button>
+  <button data-t="sell">💰 Sell</button>
+  <button data-t="history">🧾 History</button>
+  <button data-t="reports">📊 Reports</button>
+</nav>
+
+<script>
+const KEY='inv_v1';
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[]}}catch(e){db={products:[],sales:[]}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Could not save data')}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=n=>Math.round(n*1000)/1000;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const units=['Kg','Liter','Piece','Gram','Meter','Box','Bag','Ton'];
+let tab='products',editId=null,period='daily';
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  tab=b.dataset.t;editId=null;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+
+function render(){
+  const titles={products:'Products',sell:'Sell Product',history:'Sales History',reports:'Reports'};
+  $('#title').textContent=titles[tab];
+  ({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports})[tab]();
+}
+
+/* ---------- PRODUCTS ---------- */
+function viewProducts(){
+  let h=`<div class="card"><h3>Add New Product</h3>
+  <label>Name *</label><input id="pn">
+  <label>Description (optional)</label><input id="pd">
+  <div class="row"><div><label>Price per unit *</label><input id="pp" type="number" inputmode="decimal" min="0" step="any"></div>
+  <div><label>Unit</label><select id="pu">${units.map(u=>`<option>${u}</option>`).join('')}</select></div></div>
+  <label>Quantity / Weight in stock *</label><input id="pq" type="number" inputmode="decimal" min="0" step="any">
+  <button class="btn" onclick="addProduct()">Add Product</button></div>`;
+  h+=`<h3>All Products (${db.products.length})</h3>`;
+  if(!db.products.length)h+=`<p class="muted">No products yet.</p>`;
+  db.products.forEach(p=>{
+    if(editId===p.id){
+      h+=`<div class="card"><b>${esc(p.name)}</b>
+      <div class="row"><div><label>Price per ${esc(p.unit)}</label><input id="ep" type="number" inputmode="decimal" step="any" value="${p.price}"></div>
+      <div><label>Stock (${esc(p.unit)})</label><input id="eq" type="number" inputmode="decimal" step="any" value="${p.qty}"></div></div>
+      <button class="btn sm" onclick="saveEdit('${p.id}')">Save</button>
+      <button class="btn sm gray" onclick="editId=null;render()">Cancel</button></div>`;
+    }else{
+      h+=`<div class="card"><b>${esc(p.name)}</b>
+      ${p.desc?`<div class="muted">${esc(p.desc)}</div>`:''}
+      <div>Price: <b>${money(p.price)}</b> / ${esc(p.unit)}</div>
+      <div>Stock: <b class="${p.qty<=0?'low':''}">${num(p.qty)} ${esc(p.unit)}</b></div>
+      <button class="btn sm" onclick="editId='${p.id}';render()">Edit</button>
+      <button class="btn sm red" onclick="delProduct('${p.id}')">Delete</button></div>`;
+    }
+  });
+  $('#app').innerHTML=h;
+}
+function addProduct(){
+  const name=$('#pn').value.trim(),price=parseFloat($('#pp').value),qty=parseFloat($('#pq').value);
+  if(!name||isNaN(price)||isNaN(qty)||price<0||qty<0)return alert('Enter name, price and quantity');
+  db.products.push({id:uid(),name,desc:$('#pd').value.trim(),price,qty,unit:$('#pu').value});
+  save();render();
+}
+function saveEdit(id){
+  const p=db.products.find(x=>x.id===id),price=parseFloat($('#ep').value),qty=parseFloat($('#eq').value);
+  if(isNaN(price)||isNaN(qty)||price<0||qty<0)return alert('Invalid numbers');
+  p.price=price;p.qty=qty;editId=null;save();render();
+}
+function delProduct(id){
+  const p=db.products.find(x=>x.id===id);
+  if(confirm('Delete "'+p.name+'"? Past sales stay in history.')){
+    db.products=db.products.filter(x=>x.id!==id);save();render();
+  }
+}
+
+/* ---------- SELL ---------- */
+function viewSell(){
+  const avail=db.products.filter(p=>p.qty>0);
+  if(!avail.length){$('#app').innerHTML=`<p class="muted">No products in stock. Add products first.</p>`;return}
+  $('#app').innerHTML=`<div class="card">
+  <label>Product</label>
+  <select id="sp" onchange="sellInfo()">${avail.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+  <div id="si" class="muted" style="margin-top:6px"></div>
+  <label>Buyer name *</label><input id="sb">
+  <label id="sql">Quantity / Weight sold *</label><input id="sq" type="number" inputmode="decimal" min="0" step="any" oninput="sellInfo()">
+  <label>Vehicle number</label><input id="sv" style="text-transform:uppercase">
+  <label>Date of sale</label><input id="sd" type="date" value="${today()}">
+  <div id="st" class="big" style="margin-top:10px"></div>
+  <button class="btn" onclick="doSale()">Confirm Sale</button></div>`;
+  sellInfo();
+}
+function sellInfo(){
+  const p=db.products.find(x=>x.id===$('#sp').value);if(!p)return;
+  $('#si').textContent=`Available: ${num(p.qty)} ${p.unit} • Price: ${money(p.price)} / ${p.unit}`;
+  $('#sql').textContent=`Quantity / Weight sold (${p.unit}) *`;
+  const q=parseFloat($('#sq').value)||0;
+  $('#st').textContent=q>0?'Total: '+money(q*p.price):'';
+}
+function doSale(){
+  const p=db.products.find(x=>x.id===$('#sp').value);
+  const q=parseFloat($('#sq').value),buyer=$('#sb').value.trim(),date=$('#sd').value;
+  if(!p)return;
+  if(!buyer)return alert('Enter buyer name');
+  if(isNaN(q)||q<=0)return alert('Enter quantity sold');
+  if(q>p.qty)return alert('Not enough stock. Available: '+num(p.qty)+' '+p.unit);
+  if(!date)return alert('Pick a date');
+  p.qty=num(p.qty-q);
+  db.sales.push({id:uid(),pid:p.id,pname:p.name,unit:p.unit,qty:q,price:p.price,total:q*p.price,buyer,vehicle:$('#sv').value.trim().toUpperCase(),date});
+  save();alert('Sale saved. Stock left: '+num(p.qty)+' '+p.unit);
+  tab='history';
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==='history'));
+  render();
+}
+
+/* ---------- HISTORY ---------- */
+function viewHistory(){
+  const list=[...db.sales].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  let h=`<p class="muted">${list.length} sale(s)</p>`;
+  if(!list.length)h+=`<p class="muted">No sales yet.</p>`;
+  list.forEach(s=>{
+    h+=`<div class="card"><b>${esc(s.pname)}</b> <span class="muted">• ${esc(s.date)}</span>
+    <div>Qty: ${num(s.qty)} ${esc(s.unit)}</div>
+    <div>Total: <b>${money(s.total)}</b></div>
+    <div>Buyer: ${esc(s.buyer)}</div>
+    <div>Vehicle: ${esc(s.vehicle||'-')}</div>
+    <button class="btn sm red" onclick="delSale('${s.id}')">Delete</button></div>`;
+  });
+  $('#app').innerHTML=h;
+}
+function delSale(id){
+  const s=db.sales.find(x=>x.id===id);
+  if(!confirm('Delete this sale record?'))return;
+  const p=db.products.find(x=>x.id===s.pid);
+  if(p&&confirm('Add '+num(s.qty)+' '+s.unit+' back to stock of "'+p.name+'"?'))p.qty=num(p.qty+s.qty);
+  db.sales=db.sales.filter(x=>x.id!==id);save();render();
+}
+
+/* ---------- REPORTS ---------- */
+function viewReports(){
+  const stockValue=db.products.reduce((a,p)=>a+p.qty*p.price,0);
+  const len={daily:10,monthly:7,yearly:4}[period];
+  const g={};
+  db.sales.forEach(s=>{const k=s.date.slice(0,len);g[k]=g[k]||{n:0,t:0};g[k].n++;g[k].t+=s.total});
+  const keys=Object.keys(g).sort().reverse();
+  const all=db.sales.reduce((a,s)=>a+s.total,0);
+  let h=`<div class="card"><div class="muted">Total products</div><div class="big">${db.products.length}</div>
+  <div class="muted" style="margin-top:8px">Stock value</div><div class="big">${money(stockValue)}</div>
+  <div class="muted" style="margin-top:8px">All-time sales</div><div class="big">${money(all)}</div></div>
+  <div class="card"><h3>Stock</h3>${db.products.map(p=>`<div>${esc(p.name)}: <b class="${p.qty<=0?'low':''}">${num(p.qty)} ${esc(p.unit)}</b></div>`).join('')||'<span class="muted">None</span>'}</div>
+  <h3>Sales Summary</h3>
+  <select onchange="period=this.value;render()">
+  ${['daily','monthly','yearly'].map(x=>`<option value="${x}" ${x===period?'selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select><div style="height:8px"></div>`;
+  if(!keys.length)h+=`<p class="muted">No sales yet.</p>`;
+  keys.forEach(k=>{h+=`<div class="card"><b>${k}</b><div>${g[k].n} sale(s) • Total: <b>${money(g[k].t)}</b></div></div>`});
+  $('#app').innerHTML=h;
+}
+
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
