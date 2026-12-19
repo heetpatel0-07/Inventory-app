@@ -25,11 +25,13 @@ button{font-family:inherit;cursor:pointer}
 .page{padding:0 14px;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .head{display:flex;align-items:center;justify-content:space-between;padding:22px 4px 14px;gap:12px}
+.head .l{display:flex;align-items:center;gap:12px;min-width:0}
 .head.sub{justify-content:flex-start}
-h1{margin:0;font-size:30px;letter-spacing:-.5px}
+h1{margin:0;font-size:28px;letter-spacing:-.5px}
 .head p{margin:2px 0 0;color:var(--mut);font-size:13px}
 .fab{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.4),inset 0 1px 0 rgba(255,255,255,.5);flex:none}
 .fab.ghost{background:rgba(255,255,255,.65);color:var(--ink);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(31,50,120,.12)}
+.mb{width:44px;height:44px}
 
 .card{padding:16px;margin-bottom:12px}
 label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin:12px 0 6px}
@@ -125,10 +127,10 @@ label i{font-weight:400;color:var(--mut)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
 .empty .cta{width:auto;padding:12px 24px;margin-top:14px}
 
-.tabbar{position:fixed;left:14px;right:14px;bottom:16px;height:68px;border-radius:34px;display:flex;padding:6px;z-index:20;transition:transform .4s cubic-bezier(.3,1.2,.5,1)}
+.tabbar{position:fixed;left:16px;right:16px;bottom:16px;height:68px;border-radius:34px;display:flex;padding:6px;z-index:20;transition:transform .4s cubic-bezier(.3,1.2,.5,1)}
 .tabbar.away,body.kb .tabbar{transform:translateY(150px)}
-.ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:28px;background:rgba(120,130,150,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(0,0,0,.07),0 2px 8px rgba(0,0,0,.06);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-.tabbar button{flex:1;position:relative;border:0;background:none;color:#8b93a1;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .3s;padding:0}
+.ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:28px;background:rgba(120,130,150,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(0,0,0,.07),0 2px 8px rgba(0,0,0,.06);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tabbar button{flex:1;position:relative;border:0;background:none;color:#8b93a1;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .3s;padding:0}
 .tabbar button.on{color:var(--blue)}
 
 #sheet{position:fixed;inset:0;z-index:50;pointer-events:none}
@@ -139,7 +141,27 @@ label i{font-weight:400;color:var(--mut)}
 #sheet.open .panel{transform:none}
 #sheet h2{margin:0 0 4px;font-size:20px}
 .grab{width:40px;height:5px;border-radius:3px;background:rgba(100,116,139,.35);margin:0 auto 12px}
-#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:rgba(15,23,42,.88);color:#fff;padding:12px 20px;border-radius:20px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:88%;text-align:center}
+
+#drawer{position:fixed;inset:0;z-index:70;pointer-events:none}
+#drawer .scrim{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;transition:opacity .3s}
+.dpanel{position:absolute;left:10px;top:10px;bottom:10px;width:min(310px,82%);padding:22px 14px;transform:translateX(-115%);transition:transform .42s cubic-bezier(.3,1.1,.5,1);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.68));display:flex;flex-direction:column;gap:8px;border-radius:32px}
+#drawer.open{pointer-events:auto}
+#drawer.open .scrim{opacity:1}
+#drawer.open .dpanel{transform:none}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 16px}
+.brand .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#3b82f6,#7c3aed);box-shadow:0 6px 16px rgba(79,70,229,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.brand b{display:block;font-size:19px}
+.brand span{font-size:12.5px;color:var(--mut)}
+.dlabel{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--mut);padding:4px 12px}
+.ditem{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid transparent;background:none;padding:12px;border-radius:22px;color:var(--ink);width:100%}
+.ditem .di{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.7);color:#64748b;flex:none}
+.ditem b{display:block;font-size:16px}
+.ditem span{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.ditem.on{background:rgba(120,130,150,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.06)}
+.ditem.on .di{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff}
+.dfoot{margin-top:auto;font-size:11.5px;color:var(--mut);padding:8px 12px}
+
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:rgba(15,23,42,.88);color:#fff;padding:12px 20px;border-radius:20px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:80;pointer-events:none;max-width:88%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .prev{margin-top:14px;font-size:13.5px;color:var(--mut);font-weight:600}
 .prev b{color:var(--blue)}
@@ -150,6 +172,7 @@ label i{font-weight:400;color:var(--mut)}
 <div id="app"></div>
 <nav class="tabbar glass" id="tabbar"></nav>
 <div id="sheet"></div>
+<div id="drawer"></div>
 <div id="toast"></div>
 
 <script>
@@ -191,30 +214,75 @@ const I={
   layers:svg('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>'),
   plus:svg('<path d="M12 5v14M5 12h14"/>'),
   back:svg('<path d="M15 5l-7 7 7 7"/>'),
+  menu:svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   search:svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')
 };
-const TABS=[['products','Products',I.box],['sell','Sell',I.cart],['history','History',I.clock],['reports','Reports',I.chart],['patches','Patches',I.layers]];
+const STABS=[['products','Products',I.box],['sell','Sell',I.cart],['history','History',I.clock],['reports','Reports',I.chart]];
+const PTABS=[['history','History',I.clock],['reports','Reports',I.chart]];
 
-let tab='products',period='daily',sel=null,addUnit='Kg',srchP='',srchH='',srchB='',ptab='history',pf=null;
+let sec='sell';
+try{if(localStorage.getItem('inv_sec')==='patches')sec='patches'}catch(e){}
+let tab='products',ptab='history',period='daily',sel=null,addUnit='Kg',srchP='',srchH='',srchB='',pf=null;
 const route=()=>location.hash.slice(1);
 const go=h=>{location.hash=h};
 const back=()=>{if(history.length>1)history.back();else location.hash=''};
 
-$('#tabbar').innerHTML='<div class="ind" id="ind"></div>'+TABS.map(t=>`<button data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join('');
+/* ---------- drawer ---------- */
+$('#drawer').innerHTML=`<div class="scrim" onclick="back()"></div>
+<aside class="dpanel glass">
+  <div class="brand"><div class="logo">📦</div><div><b>Inventory</b><span>Work manager</span></div></div>
+  <div class="dlabel">SECTIONS</div>
+  <button class="ditem" data-s="sell" onclick="pickSec('sell')"><div class="di">${I.cart}</div><div><b>Sell</b><span>Products, sales, history &amp; reports</span></div></button>
+  <button class="ditem" data-s="patches" onclick="pickSec('patches')"><div class="di">${I.layers}</div><div><b>Patches</b><span>Grinding patches, history &amp; reports</span></div></button>
+  <div class="dfoot">Data is saved on this phone</div>
+</aside>`;
+function renderDrawer(r){
+  $('#drawer').classList.toggle('open',r==='menu');
+  document.querySelectorAll('.ditem').forEach(b=>b.classList.toggle('on',b.dataset.s===sec));
+}
+function pickSec(s){
+  sec=s;
+  try{localStorage.setItem('inv_sec',s)}catch(e){}
+  window.scrollTo(0,0);
+  if(route()==='menu')back();else render();
+}
 
-function setTab(t){tab=t;window.scrollTo(0,0);render()}
+/* ---------- shared header ---------- */
+const head=(t,s,r='')=>`<div class="head"><div class="l"><button class="fab ghost mb" onclick="go('menu')" aria-label="Menu">${I.menu}</button><div><h1>${t}</h1><p>${s}</p></div></div>${r}</div>`;
+const plusBtn=(h,l)=>`<button class="fab" onclick="go('${h}')" aria-label="${l}">${I.plus}</button>`;
+
+/* ---------- tab bar (changes per section) ---------- */
+let built='';
+function buildTabbar(){
+  if(built===sec)return;
+  built=sec;
+  const T=sec==='sell'?STABS:PTABS;
+  $('#tabbar').innerHTML=`<div class="ind" id="ind" style="width:calc((100% - 12px)/${T.length})"></div>`+T.map(t=>`<button data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join('');
+}
+function setTab(t){
+  if(sec==='sell')tab=t;else ptab=t;
+  window.scrollTo(0,0);render();
+}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 
+let lr='',lk='';
 function render(){
   const r=route(),pm=/^pedit\/(.+)$/.exec(r);
+  const T=sec==='sell'?STABS:PTABS,cur=sec==='sell'?tab:ptab,key=sec+'|'+cur;
+  const onlyDrawer=$('#app').children.length>0&&lk===key&&((r==='menu')||(lr==='menu'&&r===''));
+  lr=r;lk=key;
+  if(onlyDrawer){renderDrawer(r);return}
+  buildTabbar();
   $('#tabbar').classList.toggle('away',r==='add'||r==='padd'||!!pm);
-  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  $('#ind').style.transform=`translateX(${TABS.findIndex(t=>t[0]===tab)*100}%)`;
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
+  $('#ind').style.transform=`translateX(${Math.max(T.findIndex(t=>t[0]===cur),0)*100}%)`;
   if(r==='add')viewAdd();
   else if(r==='padd')viewPAdd(null);
   else if(pm)viewPAdd(pm[1]);
-  else({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports,patches:viewPatches})[tab]();
+  else if(sec==='sell')({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports})[tab]();
+  else viewPatches();
   renderSheet(r);
+  renderDrawer(r);
 }
 window.addEventListener('hashchange',render);
 document.addEventListener('focusin',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))document.body.classList.add('kb')});
@@ -222,12 +290,13 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA/.te
 
 const empty=(e,t,s,b)=>`<div class="empty"><div class="e">${e}</div><b>${t}</b>${s}${b||''}</div>`;
 
+/* ======================= SELL SECTION ======================= */
+
 /* ---------- PRODUCTS ---------- */
 function viewProducts(){
   const val=db.products.reduce((a,p)=>a+p.qty*p.price,0);
   $('#app').innerHTML=`<div class="page">
-  <div class="head"><div><h1>Products</h1><p>${db.products.length} items · Stock value ${money(val)}</p></div>
-  <button class="fab" onclick="go('add')" aria-label="Add product">${I.plus}</button></div>
+  ${head('Products',`${db.products.length} items · Stock value ${money(val)}`,plusBtn('add','Add product'))}
   <div class="search glass">${I.search}<input placeholder="Search products" value="${esc(srchP)}" oninput="srchP=this.value;drawProducts()"></div>
   <div id="plist"></div></div>`;
   drawProducts();
@@ -260,7 +329,7 @@ function delProduct(id){
 /* ---------- ADD PRODUCT PAGE ---------- */
 function viewAdd(){
   $('#app').innerHTML=`<div class="page">
-  <div class="head sub"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>New Product</h1><p>Fill in the details below</p></div></div>
+  <div class="head sub"><div class="l"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>New Product</h1><p>Fill in the details below</p></div></div></div>
   <div class="glass card"><div class="sec">Basic info</div>
     <label>Product name *</label><input class="in" id="pn" placeholder="e.g. Red PP Granules" autocomplete="off">
     <label>Description <i>(optional)</i></label><input class="in" id="pd" placeholder="e.g. Molding grade" autocomplete="off"></div>
@@ -314,12 +383,12 @@ function saveEdit(id){
 function viewSell(){
   const a=db.products.filter(p=>p.qty>0);
   if(!a.length){
-    $('#app').innerHTML=`<div class="page"><div class="head"><div><h1>Sell</h1><p>Record a new sale</p></div></div>${empty('🛒','Nothing to sell','Add a product with stock first',`<button class="cta" onclick="setTab('products')">Go to Products</button>`)}</div>`;
+    $('#app').innerHTML=`<div class="page">${head('Sell','Record a new sale')}${empty('🛒','Nothing to sell','Add a product with stock first',`<button class="cta" onclick="setTab('products')">Go to Products</button>`)}</div>`;
     return;
   }
   if(!a.find(p=>p.id===sel))sel=a[0].id;
   $('#app').innerHTML=`<div class="page">
-  <div class="head"><div><h1>Sell</h1><p>Record a new sale</p></div></div>
+  ${head('Sell','Record a new sale')}
   <div class="sec pad">Choose product</div>
   <div class="picks">${a.map(p=>`<button class="pick glass ${p.id===sel?'on':''}" data-id="${p.id}" onclick="pickSell('${p.id}')">${av(p.name,'sm')}<b>${esc(p.name)}</b><span>${num(p.qty)} ${esc(p.unit)} left</span></button>`).join('')}</div>
   <div class="glass card" id="shero"></div>
@@ -368,7 +437,7 @@ function doSale(){
 function viewHistory(){
   const tot=db.sales.reduce((a,s)=>a+s.total,0);
   $('#app').innerHTML=`<div class="page">
-  <div class="head"><div><h1>History</h1><p>${db.sales.length} sales · ${money(tot)}</p></div></div>
+  ${head('History',`${db.sales.length} sales · ${money(tot)}`)}
   <div class="search glass">${I.search}<input placeholder="Search buyer, product, vehicle" value="${esc(srchH)}" oninput="srchH=this.value;drawHistory()"></div>
   <div id="hlist"></div></div>`;
   drawHistory();
@@ -432,7 +501,7 @@ function donut(items,total,label){
   <text x="21" y="26.5" text-anchor="middle" font-size="3" fill="#64748b">${label}</text></svg>`;
 }
 
-/* ---------- REPORTS ---------- */
+/* ---------- REPORTS (SELL) ---------- */
 function viewReports(){
   const stockVal=db.products.reduce((a,p)=>a+p.qty*p.price,0);
   const all=db.sales.reduce((a,s)=>a+s.total,0);
@@ -445,7 +514,7 @@ function viewReports(){
   const gr={};db.sales.forEach(s=>{const k=s.date.slice(0,len);gr[k]=gr[k]||{n:0,t:0};gr[k].n++;gr[k].t+=s.total});
   const keys=Object.keys(gr).sort().reverse();
   $('#app').innerHTML=`<div class="page">
-  <div class="head"><div><h1>Reports</h1><p>Stock and sales overview</p></div></div>
+  ${head('Reports','Stock and sales overview')}
   <div class="kpis">
     <div class="glass kpi"><span>Products</span><b>${db.products.length}</b></div>
     <div class="glass kpi"><span>Stock value</span><b>${compact(stockVal)}</b></div>
@@ -462,17 +531,18 @@ function viewReports(){
   </div>`;
 }
 
-/* ---------- PATCHES (GRINDING) ---------- */
+/* ======================= PATCHES SECTION ======================= */
 function viewPatches(){
-  $('#app').innerHTML=`<div class="page">
-  <div class="head"><div><h1>Patches</h1><p>Grinding · ${db.patches.length} patch(es)</p></div>
-  <button class="fab" onclick="go('padd')" aria-label="Add patch">${I.plus}</button></div>
-  <div class="glass seg"><button class="${ptab==='history'?'on':''}" onclick="ptab='history';render()">History</button><button class="${ptab==='reports'?'on':''}" onclick="ptab='reports';render()">Reports</button></div>
-  <div id="pbody"></div></div>`;
+  const P=db.patches;
   if(ptab==='history'){
-    $('#pbody').innerHTML=`<div class="search glass">${I.search}<input placeholder="Search party, color, note" value="${esc(srchB)}" oninput="srchB=this.value;drawPatches()"></div><div id="blist"></div>`;
+    $('#app').innerHTML=`<div class="page">
+    ${head('Patches',`Grinding · ${P.length} patch(es)`,plusBtn('padd','Add patch'))}
+    <div class="search glass">${I.search}<input placeholder="Search party, color, note" value="${esc(srchB)}" oninput="srchB=this.value;drawPatches()"></div>
+    <div id="blist"></div></div>`;
     drawPatches();
-  }else $('#pbody').innerHTML=patchReports();
+  }else{
+    $('#app').innerHTML=`<div class="page">${head('Patch Reports','Grinding overview')}${patchReports()}</div>`;
+  }
 }
 function drawPatches(){
   const t=srchB.trim().toLowerCase();
@@ -510,7 +580,7 @@ function viewPAdd(id){
   }
   const parties=[...new Set(db.patches.map(b=>b.party))];
   $('#app').innerHTML=`<div class="page">
-  <div class="head sub"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>${e?'Edit':'New'} Grinding</h1><p>Patch details</p></div></div>
+  <div class="head sub"><div class="l"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>${e?'Edit':'New'} Grinding</h1><p>Patch details</p></div></div></div>
   <div class="glass card"><div class="sec">Patch info</div>
     <label>Date of grinding *</label><input class="in" type="date" value="${esc(pf.date)}" onchange="pf.date=this.value" oninput="pf.date=this.value">
     <label>Party name *</label><input class="in" list="pl" placeholder="Party / customer name" value="${esc(pf.party)}" autocomplete="off" oninput="pf.party=this.value">
