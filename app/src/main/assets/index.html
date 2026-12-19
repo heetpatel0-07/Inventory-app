@@ -70,7 +70,7 @@ label i{font-weight:400;color:var(--mut)}
 .neg{color:#dc2626}
 .acts{display:flex;gap:8px}
 
-.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(15,23,42,.25);flex:none;display:inline-block}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(15,23,42,.25);flex:none;display:inline-block;vertical-align:-1px}
 .crow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(100,116,139,.15);font-size:14px}
 .crow .g{flex:1;font-size:12.5px}
 
@@ -97,14 +97,19 @@ label i{font-weight:400;color:var(--mut)}
 .tag{font-size:12px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);font-weight:600}
 .x{margin-left:auto;border:0;background:none;color:#dc2626;font-weight:700;font-size:13px;padding:6px}
 
-.seg{display:flex;padding:4px;border-radius:20px;margin-bottom:14px}
+.seg{display:flex;padding:4px;border-radius:20px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;padding:10px;font-weight:700;font-size:13px;color:var(--mut);border-radius:16px}
 .seg button.on{background:rgba(255,255,255,.9);color:var(--blue);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+.pnav{display:flex;align-items:center;gap:8px;padding:6px;border-radius:22px;margin-bottom:14px}
+.pb{width:44px;height:44px;border-radius:16px;border:0;background:rgba(255,255,255,.7);font-size:24px;line-height:1;color:var(--blue);font-weight:800;flex:none;display:grid;place-items:center;padding:0 0 3px}
+.pmid{flex:1;display:flex;gap:8px;min-width:0}
+.pmid .in{padding:11px 12px;font-size:15px;min-width:0;flex:1;font-weight:600}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{padding:14px 16px;border-radius:24px}
 .kpi span{font-size:12px;color:var(--mut);font-weight:600}
 .kpi b{display:block;font-size:22px;margin-top:4px;letter-spacing:-.3px}
-.ctitle{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.kpi b.stk{font-size:16px;line-height:1.3;margin-top:6px}
+.ctitle{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}
 .ctitle b{font-size:15px}
 .ctitle span{font-size:12.5px;color:var(--mut);font-weight:600}
 .chart{width:100%;height:auto;display:block}
@@ -122,6 +127,24 @@ label i{font-weight:400;color:var(--mut)}
 .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#5b8cff,#7c3aed)}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid rgba(100,116,139,.15);font-size:14px}
 .lrow:last-child{border:0}
+
+.cm{padding:11px 0;border-top:1px solid rgba(100,116,139,.15)}
+.ctitle+.cm{border-top:0;padding-top:4px}
+.cml{font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px}
+.cmr{display:flex;align-items:flex-end;gap:10px}
+.cmr>div{flex:1;min-width:0}
+.cmr small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.cmr b{font-size:15px}
+.cmr .pv{font-size:14px;color:var(--mut);font-weight:600}
+.dl{flex:none;font-size:12px;font-weight:800;padding:5px 9px;border-radius:12px;white-space:nowrap}
+.dl.up{background:rgba(16,185,129,.16);color:#047857}
+.dl.down{background:rgba(239,68,68,.16);color:#b91c1c}
+.dl.flat{background:rgba(100,116,139,.15);color:var(--mut)}
+.cb{height:6px;border-radius:4px;background:rgba(100,116,139,.12);margin-top:8px;overflow:hidden}
+.cb+.cb{margin-top:4px}
+.cb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5b8cff,#7c3aed)}
+.cb.p i{background:#94a3b8}
+
 .empty{text-align:center;padding:50px 20px;color:var(--mut)}
 .empty .e{font-size:46px}
 .empty b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
@@ -144,7 +167,7 @@ label i{font-weight:400;color:var(--mut)}
 
 #drawer{position:fixed;inset:0;z-index:70;pointer-events:none}
 #drawer .scrim{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;transition:opacity .3s}
-.dpanel{position:absolute;left:10px;top:10px;bottom:10px;width:min(310px,82%);padding:22px 14px;transform:translateX(-115%);transition:transform .42s cubic-bezier(.3,1.1,.5,1);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.68));display:flex;flex-direction:column;gap:8px;border-radius:32px}
+.dpanel{position:absolute;left:10px;top:10px;bottom:10px;width:min(310px,84%);padding:22px 14px;transform:translateX(-115%);transition:transform .42s cubic-bezier(.3,1.1,.5,1);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.68));display:flex;flex-direction:column;gap:8px;border-radius:32px}
 #drawer.open{pointer-events:auto}
 #drawer.open .scrim{opacity:1}
 #drawer.open .dpanel{transform:none}
@@ -178,14 +201,16 @@ label i{font-weight:400;color:var(--mut)}
 <script>
 const KEY='inv_v1';
 let db;
-try{db=JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[],patches:[]}}catch(e){db={products:[],sales:[],patches:[]}}
-db.products=db.products||[];db.sales=db.sales||[];db.patches=db.patches||[];
+try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){db={}}
+db.products=db.products||[];db.sales=db.sales||[];db.patches=db.patches||[];db.box=db.box||[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save data')}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=n=>Math.round(n*1000)/1000;
+const qn=n=>num(n).toLocaleString();
 const compact=n=>{try{return new Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1}).format(n)}catch(e){return String(Math.round(n))}};
+const sum=(l,f)=>l.reduce((a,x)=>a+(typeof f==='function'?f(x):x[f]),0);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -219,10 +244,19 @@ const I={
 };
 const STABS=[['products','Products',I.box],['sell','Sell',I.cart],['history','History',I.clock],['reports','Reports',I.chart]];
 const PTABS=[['history','History',I.clock],['reports','Reports',I.chart]];
+const SECS=[
+  ['sell','Sell','Products, sales, history &amp; reports',I.cart],
+  ['grind','Grinding Parches','Grinding history &amp; reports',I.layers],
+  ['box','Box Parches','Box history &amp; reports',I.box]
+];
+const PSEC={grind:{key:'patches',short:'Grinding',type:'grinding',emoji:'⚙️'},box:{key:'box',short:'Box',type:'box',emoji:'📦'}};
+const plist=()=>db[PSEC[sec].key];
 
 let sec='sell';
-try{if(localStorage.getItem('inv_sec')==='patches')sec='patches'}catch(e){}
-let tab='products',ptab='history',period='daily',sel=null,addUnit='Kg',srchP='',srchH='',srchB='',pf=null;
+try{const s=localStorage.getItem('inv_sec');if(s==='grind'||s==='box'||s==='sell')sec=s;else if(s==='patches')sec='grind'}catch(e){}
+const tabs={sell:'products',grind:'history',box:'history'};
+let sel=null,addUnit='Kg',srchP='',srchH='',srchB='',pf=null;
+const rp={mode:'month',day:today(),month:today().slice(0,7),year:today().slice(0,4)};
 const route=()=>location.hash.slice(1);
 const go=h=>{location.hash=h};
 const back=()=>{if(history.length>1)history.back();else location.hash=''};
@@ -232,8 +266,7 @@ $('#drawer').innerHTML=`<div class="scrim" onclick="back()"></div>
 <aside class="dpanel glass">
   <div class="brand"><div class="logo">📦</div><div><b>Inventory</b><span>Work manager</span></div></div>
   <div class="dlabel">SECTIONS</div>
-  <button class="ditem" data-s="sell" onclick="pickSec('sell')"><div class="di">${I.cart}</div><div><b>Sell</b><span>Products, sales, history &amp; reports</span></div></button>
-  <button class="ditem" data-s="patches" onclick="pickSec('patches')"><div class="di">${I.layers}</div><div><b>Patches</b><span>Grinding patches, history &amp; reports</span></div></button>
+  ${SECS.map(s=>`<button class="ditem" data-s="${s[0]}" onclick="pickSec('${s[0]}')"><div class="di">${s[3]}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></button>`).join('')}
   <div class="dfoot">Data is saved on this phone</div>
 </aside>`;
 function renderDrawer(r){
@@ -241,7 +274,7 @@ function renderDrawer(r){
   document.querySelectorAll('.ditem').forEach(b=>b.classList.toggle('on',b.dataset.s===sec));
 }
 function pickSec(s){
-  sec=s;
+  sec=s;srchB='';pf=null;
   try{localStorage.setItem('inv_sec',s)}catch(e){}
   window.scrollTo(0,0);
   if(route()==='menu')back();else render();
@@ -251,24 +284,23 @@ function pickSec(s){
 const head=(t,s,r='')=>`<div class="head"><div class="l"><button class="fab ghost mb" onclick="go('menu')" aria-label="Menu">${I.menu}</button><div><h1>${t}</h1><p>${s}</p></div></div>${r}</div>`;
 const plusBtn=(h,l)=>`<button class="fab" onclick="go('${h}')" aria-label="${l}">${I.plus}</button>`;
 
-/* ---------- tab bar (changes per section) ---------- */
+/* ---------- tab bar ---------- */
 let built='';
+const kind=()=>sec==='sell'?'sell':'p';
+const TB=()=>kind()==='sell'?STABS:PTABS;
 function buildTabbar(){
-  if(built===sec)return;
-  built=sec;
-  const T=sec==='sell'?STABS:PTABS;
+  if(built===kind())return;
+  built=kind();
+  const T=TB();
   $('#tabbar').innerHTML=`<div class="ind" id="ind" style="width:calc((100% - 12px)/${T.length})"></div>`+T.map(t=>`<button data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join('');
 }
-function setTab(t){
-  if(sec==='sell')tab=t;else ptab=t;
-  window.scrollTo(0,0);render();
-}
+function setTab(t){tabs[sec]=t;window.scrollTo(0,0);render()}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 
 let lr='',lk='';
 function render(){
   const r=route(),pm=/^pedit\/(.+)$/.exec(r);
-  const T=sec==='sell'?STABS:PTABS,cur=sec==='sell'?tab:ptab,key=sec+'|'+cur;
+  const T=TB(),cur=tabs[sec],key=sec+'|'+cur;
   const onlyDrawer=$('#app').children.length>0&&lk===key&&((r==='menu')||(lr==='menu'&&r===''));
   lr=r;lk=key;
   if(onlyDrawer){renderDrawer(r);return}
@@ -277,10 +309,10 @@ function render(){
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
   $('#ind').style.transform=`translateX(${Math.max(T.findIndex(t=>t[0]===cur),0)*100}%)`;
   if(r==='add')viewAdd();
-  else if(r==='padd')viewPAdd(null);
-  else if(pm)viewPAdd(pm[1]);
-  else if(sec==='sell')({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports})[tab]();
-  else viewPatches();
+  else if(r==='padd'&&sec!=='sell')viewPAdd(null);
+  else if(pm&&sec!=='sell')viewPAdd(pm[1]);
+  else if(sec==='sell')({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports})[cur]();
+  else viewParches();
   renderSheet(r);
   renderDrawer(r);
 }
@@ -290,13 +322,19 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA/.te
 
 const empty=(e,t,s,b)=>`<div class="empty"><div class="e">${e}</div><b>${t}</b>${s}${b||''}</div>`;
 
+/* total stock grouped by unit */
+function stockStr(){
+  const m={};db.products.forEach(p=>{m[p.unit]=(m[p.unit]||0)+p.qty});
+  const e=Object.entries(m).filter(x=>x[1]>0);
+  return e.length?e.map(x=>qn(x[1])+' '+esc(x[0])).join(' · '):'0';
+}
+
 /* ======================= SELL SECTION ======================= */
 
 /* ---------- PRODUCTS ---------- */
 function viewProducts(){
-  const val=db.products.reduce((a,p)=>a+p.qty*p.price,0);
   $('#app').innerHTML=`<div class="page">
-  ${head('Products',`${db.products.length} items · Stock value ${money(val)}`,plusBtn('add','Add product'))}
+  ${head('Products',`${db.products.length} items · Total stock ${stockStr()}`,plusBtn('add','Add product'))}
   <div class="search glass">${I.search}<input placeholder="Search products" value="${esc(srchP)}" oninput="srchP=this.value;drawProducts()"></div>
   <div id="plist"></div></div>`;
   drawProducts();
@@ -464,28 +502,60 @@ function delSale(id){
   db.sales=db.sales.filter(x=>x.id!==id);save();render();toast('Sale deleted');
 }
 
-/* ---------- SHARED CHART HELPERS ---------- */
-function series(list){
-  const out=[],n=new Date();
-  if(period==='daily'){for(let i=6;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);out.push({k:ymd(d),label:DAY[d.getDay()]})}}
-  else if(period==='monthly'){for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push({k:d.getFullYear()+'-'+pad(d.getMonth()+1),label:MON[d.getMonth()]})}}
-  else{for(let i=3;i>=0;i--){const y=n.getFullYear()-i;out.push({k:''+y,label:''+y})}}
-  out.forEach(x=>{const l=list.filter(s=>s.date.startsWith(x.k));x.v=l.reduce((a,s)=>a+s.total,0);x.n=l.length});
+/* ======================= REPORT HELPERS (shared) ======================= */
+const pkey=()=>rp[rp.mode];
+function shiftKey(k,d){
+  if(rp.mode==='day')return ymd(new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)+d));
+  if(rp.mode==='month'){const x=new Date(+k.slice(0,4),+k.slice(5,7)-1+d,1);return x.getFullYear()+'-'+pad(x.getMonth()+1)}
+  return String(+k+d);
+}
+const klabel=k=>rp.mode==='day'?fmtDate(k):rp.mode==='month'?MON[+k.slice(5,7)-1]+' '+k.slice(0,4):k;
+function setMode(m){
+  const k=pkey();
+  const anchor=today().startsWith(k)?today():(rp.mode==='day'?k:rp.mode==='month'?k+'-01':k+'-01-01');
+  if(m===rp.mode){rp.day=today();rp.month=today().slice(0,7);rp.year=today().slice(0,4);render();return}
+  rp.mode=m;rp.day=anchor;rp.month=anchor.slice(0,7);rp.year=anchor.slice(0,4);render();
+}
+function shiftP(d){rp[rp.mode]=shiftKey(pkey(),d);render()}
+function setDay(v){if(v){rp.day=v;render()}}
+function setMPart(v){rp.month=rp.month.slice(0,4)+'-'+pad(v);render()}
+function setYPart(v){if(rp.mode==='month')rp.month=v+rp.month.slice(4);else rp.year=String(v);render()}
+function yearOpts(selY){
+  const ys=new Set([...db.sales,...db.patches,...db.box].map(r=>+r.date.slice(0,4)));
+  const cy=new Date().getFullYear();
+  ys.add(cy);ys.add(+selY);for(let y=cy-2;y<=cy+1;y++)ys.add(y);
+  return [...ys].sort((a,b)=>a-b).map(y=>`<option ${y==selY?'selected':''}>${y}</option>`).join('');
+}
+function periodBar(){
+  const seg=`<div class="glass seg">${[['day','Day'],['month','Month'],['year','Year']].map(x=>`<button class="${x[0]===rp.mode?'on':''}" onclick="setMode('${x[0]}')">${x[1]}</button>`).join('')}</div>`;
+  let mid;
+  if(rp.mode==='day')mid=`<input class="in" type="date" value="${rp.day}" onchange="setDay(this.value)">`;
+  else if(rp.mode==='month')mid=`<select class="in" onchange="setMPart(this.value)">${MON.map((m,i)=>`<option value="${i+1}" ${i+1===+rp.month.slice(5)?'selected':''}>${m}</option>`).join('')}</select><select class="in" onchange="setYPart(this.value)">${yearOpts(rp.month.slice(0,4))}</select>`;
+  else mid=`<select class="in" onchange="setYPart(this.value)">${yearOpts(rp.year)}</select>`;
+  return seg+`<div class="glass pnav"><button class="pb" onclick="shiftP(-1)" aria-label="Previous">‹</button><div class="pmid">${mid}</div><button class="pb" onclick="shiftP(1)" aria-label="Next">›</button></div>`;
+}
+function trend(list,val){
+  const out=[],k=pkey();
+  if(rp.mode==='day'){for(let i=6;i>=0;i--){const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)-i);out.push({k:ymd(d),label:DAY[d.getDay()]})}}
+  else if(rp.mode==='month'){const n=new Date(+k.slice(0,4),+k.slice(5,7),0).getDate();for(let i=1;i<=n;i++)out.push({k:k+'-'+pad(i),label:''+i})}
+  else{for(let m=1;m<=12;m++)out.push({k:k+'-'+pad(m),label:MON[m-1]})}
+  out.forEach(x=>{x.v=list.filter(r=>r.date.startsWith(x.k)).reduce((a,r)=>a+val(r),0)});
   return out;
 }
-const plab=()=>({daily:'Last 7 days',monthly:'Last 6 months',yearly:'Last 4 years'}[period]);
-const keyLabel=k=>period==='daily'?fmtDate(k):period==='monthly'?MON[+k.slice(5)-1]+' '+k.slice(0,4):k;
-const segHtml=()=>`<div class="glass seg">${['daily','monthly','yearly'].map(x=>`<button class="${x===period?'on':''}" onclick="period='${x}';render()">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>`;
+const trendTitle=()=>rp.mode==='day'?'Last 7 days':rp.mode==='month'?'Daily · '+klabel(pkey()):'Monthly · '+pkey();
 function barChart(s){
   const W=320,H=180,L=8,R=8,T=22,B=26,n=s.length,max=Math.max(...s.map(x=>x.v),0);
   if(!max)return `<div class="mut c">No data in this period</div>`;
-  const bw=(W-L-R)/n,w=Math.min(bw*.56,34);
+  const bw=(W-L-R)/n,w=Math.min(bw*.62,34),sv=n<=12,step=n>12?5:1;
   let g=`<defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>`;
   [0,.5,1].forEach(f=>{const y=T+(H-T-B)*(1-f);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(100,116,139,.22)" stroke-dasharray="3 4"/>`});
   s.forEach((x,i)=>{
     const h=(H-T-B)*x.v/max,cx=L+bw*i+bw/2,y=H-B-h;
-    if(x.v)g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${Math.max(h,3)}" rx="${Math.min(8,w/2)}" fill="url(#bgr)"/><text x="${cx}" y="${y-6}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${compact(x.v)}</text>`;
-    g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#64748b">${x.label}</text>`;
+    if(x.v){
+      g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${Math.max(h,3)}" rx="${Math.min(8,w/2)}" fill="url(#bgr)"/>`;
+      if(sv)g+=`<text x="${cx}" y="${y-6}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${compact(x.v)}</text>`;
+    }
+    if(i%step===0)g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#64748b">${x.label}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg>`;
 }
@@ -500,96 +570,117 @@ function donut(items,total,label){
   <text x="21" y="21" text-anchor="middle" font-size="5.5" font-weight="800" fill="#0f172a">${compact(total)}</text>
   <text x="21" y="26.5" text-anchor="middle" font-size="3" fill="#64748b">${label}</text></svg>`;
 }
+const F={m:money,n:v=>String(v),k:v=>qn(v)+' Kg'};
+function delta(c,p){
+  if(!p&&!c)return `<span class="dl flat">—</span>`;
+  if(!p)return `<span class="dl up">New</span>`;
+  const x=(c-p)/p*100;
+  if(Math.abs(x)<.05)return `<span class="dl flat">0%</span>`;
+  return `<span class="dl ${x>0?'up':'down'}">${x>0?'▲':'▼'} ${Math.abs(x).toFixed(Math.abs(x)<10?1:0)}%</span>`;
+}
+function cmpCard(list,mf){
+  const k=pkey(),pk=shiftKey(k,-1);
+  const A=mf(list.filter(r=>r.date.startsWith(k))),B=mf(list.filter(r=>r.date.startsWith(pk)));
+  const rows=A.map((a,i)=>{
+    const b=B[i],mx=Math.max(a.v,b.v)||1;
+    return `<div class="cm"><div class="cml">${a.l}</div>
+    <div class="cmr"><div><small>${klabel(k)}</small><b>${F[a.f](a.v)}</b></div><div><small>${klabel(pk)}</small><span class="pv">${F[a.f](b.v)}</span></div>${delta(a.v,b.v)}</div>
+    <div class="cb"><i style="width:${a.v/mx*100}%"></i></div><div class="cb p"><i style="width:${b.v/mx*100}%"></i></div></div>`;
+  }).join('');
+  return `<div class="glass card"><div class="ctitle"><b>Compare</b><span>vs previous ${rp.mode}</span></div>${rows}</div>`;
+}
+function recs(items,fn){
+  const s=[...items].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  if(!s.length)return '<div class="mut c">No records in this period</div>';
+  return s.slice(0,40).map(fn).join('')+(s.length>40?`<div class="mut sm c" style="padding:12px 0 0">Showing latest 40 of ${s.length}</div>`:'');
+}
 
 /* ---------- REPORTS (SELL) ---------- */
+const sellMetrics=l=>{const a=sum(l,'total');return [{l:'Sales amount',v:a,f:'m'},{l:'Orders',v:l.length,f:'n'},{l:'Average per order',v:l.length?a/l.length:0,f:'m'}]};
 function viewReports(){
-  const stockVal=db.products.reduce((a,p)=>a+p.qty*p.price,0);
-  const all=db.sales.reduce((a,s)=>a+s.total,0);
-  const ser=series(db.sales),ptotal=ser.reduce((a,x)=>a+x.v,0);
-  const stockItems=db.products.map(p=>({name:p.name,v:p.qty*p.price})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,6).map((x,i)=>({...x,c:PAL[i]}));
-  const stTotal=stockItems.reduce((a,x)=>a+x.v,0);
-  const tp={};db.sales.forEach(s=>{tp[s.pname]=(tp[s.pname]||0)+s.total});
+  const k=pkey(),S=db.sales,cur=S.filter(s=>s.date.startsWith(k));
+  const amt=sum(cur,'total');
+  const tp={};cur.forEach(s=>{tp[s.pname]=(tp[s.pname]||0)+s.total});
   const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const len={daily:10,monthly:7,yearly:4}[period];
-  const gr={};db.sales.forEach(s=>{const k=s.date.slice(0,len);gr[k]=gr[k]||{n:0,t:0};gr[k].n++;gr[k].t+=s.total});
-  const keys=Object.keys(gr).sort().reverse();
+  const mx={};db.products.forEach(p=>{mx[p.unit]=Math.max(mx[p.unit]||0,p.qty)});
   $('#app').innerHTML=`<div class="page">
   ${head('Reports','Stock and sales overview')}
+  ${periodBar()}
   <div class="kpis">
+    <div class="glass kpi"><span>Sales</span><b>${compact(amt)}</b></div>
+    <div class="glass kpi"><span>Orders</span><b>${cur.length}</b></div>
     <div class="glass kpi"><span>Products</span><b>${db.products.length}</b></div>
-    <div class="glass kpi"><span>Stock value</span><b>${compact(stockVal)}</b></div>
-    <div class="glass kpi"><span>Total sales</span><b>${compact(all)}</b></div>
-    <div class="glass kpi"><span>Orders</span><b>${db.sales.length}</b></div></div>
-  ${segHtml()}
-  <div class="glass card"><div class="ctitle"><b>Sales · ${plab()}</b><span>${money(ptotal)}</span></div>${barChart(ser)}</div>
-  <div class="glass card"><div class="ctitle"><b>Stock value by product</b></div>
-    ${stTotal?`<div class="donutwrap">${donut(stockItems,stTotal,'Stock value')}<div class="legend">${stockItems.map(x=>`<div><i style="background:${x.c}"></i><u>${esc(x.name)}</u><em>${Math.round(x.v/stTotal*100)}%</em></div>`).join('')}</div></div>`:'<div class="mut c">No stock yet</div>'}</div>
-  <div class="glass card"><div class="ctitle"><b>Top products by sales</b></div>
-    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No sales yet</div>'}</div>
-  <div class="glass card"><div class="ctitle"><b>${period[0].toUpperCase()+period.slice(1)} summary</b></div>
-    ${keys.length?keys.map(k=>`<div class="lrow"><span>${keyLabel(k)}<span class="mut"> · ${gr[k].n} sale(s)</span></span><b>${money(gr[k].t)}</b></div>`).join(''):'<div class="mut c">No sales yet</div>'}</div>
+    <div class="glass kpi"><span>Total stock</span><b class="stk">${stockStr()}</b></div></div>
+  ${cmpCard(S,sellMetrics)}
+  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${money(amt)}</span></div>${barChart(trend(S,s=>s.total))}</div>
+  <div class="glass card"><div class="ctitle"><b>Top products</b><span>${klabel(k)}</span></div>
+    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No sales in this period</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>Current stock</b><span>${db.products.length} items</span></div>
+    ${db.products.length?db.products.map(p=>`<div class="trow"><div><span>${esc(p.name)}</span><b class="${p.qty<=0?'neg':''}">${qn(p.qty)} ${esc(p.unit)}</b></div><div class="bar"><i style="width:${p.qty>0?Math.max(p.qty/(mx[p.unit]||1)*100,3):0}%"></i></div></div>`).join(''):'<div class="mut c">No products yet</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>Sales records</b><span>${cur.length}</span></div>
+    ${recs(cur,s=>`<div class="lrow"><div class="grow"><b class="nm" style="font-size:14px">${esc(s.pname)}</b><div class="mut sm">${fmtDate(s.date)} · ${esc(s.buyer)} · ${qn(s.qty)} ${esc(s.unit)}</div></div><b>${money(s.total)}</b></div>`)}</div>
   </div>`;
 }
 
-/* ======================= PATCHES SECTION ======================= */
-function viewPatches(){
-  const P=db.patches;
-  if(ptab==='history'){
+/* ======================= PARCHES SECTIONS (Grinding / Box) ======================= */
+function viewParches(){
+  const S=PSEC[sec],L=plist();
+  if(tabs[sec]==='history'){
     $('#app').innerHTML=`<div class="page">
-    ${head('Patches',`Grinding · ${P.length} patch(es)`,plusBtn('padd','Add patch'))}
-    <div class="search glass">${I.search}<input placeholder="Search party, color, note" value="${esc(srchB)}" oninput="srchB=this.value;drawPatches()"></div>
+    ${head(S.short,`${S.short} parches · ${L.length} entries`,plusBtn('padd','Add parche'))}
+    <div class="search glass">${I.search}<input placeholder="Search party, color, note" value="${esc(srchB)}" oninput="srchB=this.value;drawParches()"></div>
     <div id="blist"></div></div>`;
-    drawPatches();
+    drawParches();
   }else{
-    $('#app').innerHTML=`<div class="page">${head('Patch Reports','Grinding overview')}${patchReports()}</div>`;
+    $('#app').innerHTML=`<div class="page">${head(S.short+' Reports','Parches overview')}${parcheReports()}</div>`;
   }
 }
-function drawPatches(){
-  const t=srchB.trim().toLowerCase();
-  const list=db.patches.filter(b=>!t||(b.party+' '+(b.desc||'')+' '+b.colors.map(c=>c.name).join(' ')).toLowerCase().includes(t))
+function drawParches(){
+  const S=PSEC[sec],L=plist(),t=srchB.trim().toLowerCase();
+  const list=L.filter(b=>!t||(b.party+' '+(b.desc||'')+' '+b.colors.map(c=>c.name).join(' ')).toLowerCase().includes(t))
     .sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   if(!list.length){
-    $('#blist').innerHTML=db.patches.length?empty('🔍','No match','Try another search'):empty('⚙️','No grinding patches yet','Tap + to add your first patch',`<button class="cta" onclick="go('padd')">Add Grinding Patch</button>`);
+    $('#blist').innerHTML=L.length?empty('🔍','No match','Try another search'):empty(S.emoji,'No '+S.short+' parches yet','Tap + to add your first parche',`<button class="cta" onclick="go('padd')">Add ${S.short} Parche</button>`);
     return;
   }
   const g={};list.forEach(b=>{(g[b.date]=g[b.date]||[]).push(b)});
   $('#blist').innerHTML=Object.keys(g).sort().reverse().map(d=>{
-    const day=g[d].reduce((a,b)=>a+b.total,0),dkg=g[d].reduce((a,b)=>a+b.kg,0);
-    return `<div class="dh"><span>${dayLabel(d)} · ${num(dkg)} Kg</span><span>${money(day)}</span></div>`+g[d].map(b=>`<div class="glass card">
-      <div class="row">${av(b.party,'sm')}<div class="grow"><b class="nm">${esc(b.party)}</b><div class="mut sm">Grinding · ${b.colors.length} color(s)</div></div><b class="amt">${money(b.total)}</b></div>
+    const day=sum(g[d],'total'),dkg=sum(g[d],'kg');
+    return `<div class="dh"><span>${dayLabel(d)} · ${qn(dkg)} Kg</span><span>${money(day)}</span></div>`+g[d].map(b=>`<div class="glass card">
+      <div class="row">${av(b.party,'sm')}<div class="grow"><b class="nm">${esc(b.party)}</b><div class="mut sm">${S.short} · ${b.colors.length} color(s)</div></div><b class="amt">${money(b.total)}</b></div>
       <div style="margin-top:10px">${b.colors.map(c=>`<div class="crow"><span class="dot" style="background:${PC[c.name]}"></span><b>${c.name}</b><span class="g mut">${num(c.kg)} Kg × ${money(c.rate)}</span><b>${money(c.kg*c.rate)}</b></div>`).join('')}</div>
       ${b.desc?`<div class="mut sm" style="margin-top:8px">📝 ${esc(b.desc)}</div>`:''}
       <div class="meta"><span class="tag">⚖️ ${num(b.kg)} Kg</span><span class="tag">📅 ${fmtDate(b.date)}</span>
       <button class="pill" style="margin-left:auto;padding:6px 14px" onclick="go('pedit/${b.id}')">Edit</button>
-      <button class="x" style="margin-left:0" onclick="delPatch('${b.id}')">Delete</button></div></div>`).join('');
+      <button class="x" style="margin-left:0" onclick="delParche('${b.id}')">Delete</button></div></div>`).join('');
   }).join('');
 }
-function delPatch(id){
-  const b=db.patches.find(x=>x.id===id);if(!b)return;
-  if(confirm('Delete patch of "'+b.party+'"?')){db.patches=db.patches.filter(x=>x.id!==id);save();render();toast('Patch deleted')}
+function delParche(id){
+  const b=plist().find(x=>x.id===id);if(!b)return;
+  if(confirm('Delete parche of "'+b.party+'"?')){db[PSEC[sec].key]=plist().filter(x=>x.id!==id);save();render();toast('Parche deleted')}
 }
 
-/* ---- add / edit patch page ---- */
+/* ---- add / edit parche page ---- */
 function viewPAdd(id){
-  const e=id&&db.patches.find(x=>x.id===id);
+  const S=PSEC[sec],e=id&&plist().find(x=>x.id===id);
   if(id&&!e){back();return}
-  const key=id||'new';
+  const key=sec+'|'+(id||'new');
   if(!pf||pf._for!==key){
     pf={_for:key,date:e?e.date:today(),party:e?e.party:'',desc:e?(e.desc||''):'',c:{}};
     if(e)e.colors.forEach(c=>{pf.c[c.name]={kg:String(c.kg),rate:String(c.rate)}});
   }
-  const parties=[...new Set(db.patches.map(b=>b.party))];
+  const parties=[...new Set([...db.patches,...db.box].map(b=>b.party))];
   $('#app').innerHTML=`<div class="page">
-  <div class="head sub"><div class="l"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>${e?'Edit':'New'} Grinding</h1><p>Patch details</p></div></div></div>
-  <div class="glass card"><div class="sec">Patch info</div>
-    <label>Date of grinding *</label><input class="in" type="date" value="${esc(pf.date)}" onchange="pf.date=this.value" oninput="pf.date=this.value">
+  <div class="head sub"><div class="l"><button class="fab ghost" onclick="back()" aria-label="Back">${I.back}</button><div><h1>${e?'Edit':'New'} ${S.short}</h1><p>${S.short} parche details</p></div></div></div>
+  <div class="glass card"><div class="sec">Parche info</div>
+    <label>Date *</label><input class="in" type="date" value="${esc(pf.date)}" onchange="pf.date=this.value" oninput="pf.date=this.value">
     <label>Party name *</label><input class="in" list="pl" placeholder="Party / customer name" value="${esc(pf.party)}" autocomplete="off" oninput="pf.party=this.value">
     <datalist id="pl">${parties.map(p=>`<option value="${esc(p)}">`).join('')}</datalist></div>
-  <div class="glass card"><div class="sec">Colors</div><div class="mut sm">Pick one color, or all 3 if the patch has every color</div><div class="chips" id="pchips"></div></div>
+  <div class="glass card"><div class="sec">Colors</div><div class="mut sm">Pick one color, or all 3 if the parche has every color</div><div class="chips" id="pchips"></div></div>
   <div id="pcol"></div>
   <div class="total" id="ptot"></div>
-  <div class="glass card"><label style="margin-top:0">Description <i>(optional)</i></label><input class="in" placeholder="Any note about this patch" value="${esc(pf.desc)}" autocomplete="off" oninput="pf.desc=this.value"></div>
-  <button class="cta" onclick="savePatch()">Save Patch</button></div>`;
+  <div class="glass card"><label style="margin-top:0">Description <i>(optional)</i></label><input class="in" placeholder="Any note about this parche" value="${esc(pf.desc)}" autocomplete="off" oninput="pf.desc=this.value"></div>
+  <button class="cta" onclick="saveParche()">Save Parche</button></div>`;
   drawPChips();drawPCol();
 }
 function drawPChips(){
@@ -598,7 +689,7 @@ function drawPChips(){
 function togglePC(n){
   if(pf.c[n])delete pf.c[n];
   else{
-    const last=[...db.patches].reverse().find(b=>b.colors.some(c=>c.name===n));
+    const last=[...plist()].reverse().find(b=>b.colors.some(c=>c.name===n));
     const lr=last?last.colors.find(c=>c.name===n).rate:'';
     pf.c[n]={kg:'',rate:lr===''?'':String(lr)};
   }
@@ -624,7 +715,7 @@ function pTot(){
   const t=$('#ptot');
   if(t)t.innerHTML=`<span>Total amount</span><b>${money(amt)}</b><small>${num(kg)} Kg · ${Object.keys(pf.c).length} color(s)</small>`;
 }
-function savePatch(){
+function saveParche(){
   const party=pf.party.trim();
   if(!pf.date)return toast('Pick the date');
   if(!party)return toast('Enter party name');
@@ -634,42 +725,52 @@ function savePatch(){
     if(isNaN(c.kg)||c.kg<=0)return toast('Enter weight for '+c.name);
     if(isNaN(c.rate)||c.rate<0)return toast('Enter rate for '+c.name);
   }
-  const eid=pf._for==='new'?null:pf._for;
-  const kg=cols.reduce((a,c)=>a+c.kg,0),total=cols.reduce((a,c)=>a+c.kg*c.rate,0);
-  const rec={id:eid||uid(),type:'grinding',date:pf.date,party,desc:pf.desc.trim(),colors:cols,kg,total};
-  if(eid){const i=db.patches.findIndex(x=>x.id===eid);if(i>=0)db.patches[i]=rec;else db.patches.push(rec)}
-  else db.patches.push(rec);
-  pf=null;save();toast(eid?'Patch updated':'Patch saved');back();
+  const idPart=pf._for.split('|')[1],eid=idPart==='new'?null:idPart;
+  const kg=sum(cols,'kg'),total=sum(cols,c=>c.kg*c.rate);
+  const rec={id:eid||uid(),type:PSEC[sec].type,date:pf.date,party,desc:pf.desc.trim(),colors:cols,kg,total};
+  const L=plist();
+  if(eid){const i=L.findIndex(x=>x.id===eid);if(i>=0)L[i]=rec;else L.push(rec)}
+  else L.push(rec);
+  pf=null;save();toast(eid?'Parche updated':'Parche saved');back();
 }
 
-/* ---- patch reports ---- */
-function patchReports(){
-  const P=db.patches,kg=P.reduce((a,b)=>a+b.kg,0),amt=P.reduce((a,b)=>a+b.total,0);
-  const ser=series(P),ptotal=ser.reduce((a,x)=>a+x.v,0);
+/* ---- parche reports ---- */
+const colKg=(l,n)=>sum(l,b=>sum(b.colors.filter(c=>c.name===n),'kg'));
+function parcheMetrics(l){
+  const kg=sum(l,'kg'),amt=sum(l,'total');
+  return [
+    {l:'Amount',v:amt,f:'m'},
+    {l:'Weight',v:kg,f:'k'},
+    {l:'Parches',v:l.length,f:'n'},
+    {l:'Average rate / Kg',v:kg?amt/kg:0,f:'m'},
+    ...PCN.map(n=>({l:`<span class="dot" style="background:${PC[n]}"></span> ${n} weight`,v:colKg(l,n),f:'k'}))
+  ];
+}
+function parcheReports(){
+  const L=plist(),k=pkey(),cur=L.filter(b=>b.date.startsWith(k));
+  const kg=sum(cur,'kg'),amt=sum(cur,'total');
   const bc={};PCN.forEach(n=>bc[n]={kg:0,amt:0});
-  P.forEach(b=>b.colors.forEach(c=>{if(bc[c.name]){bc[c.name].kg+=c.kg;bc[c.name].amt+=c.kg*c.rate}}));
+  cur.forEach(b=>b.colors.forEach(c=>{if(bc[c.name]){bc[c.name].kg+=c.kg;bc[c.name].amt+=c.kg*c.rate}}));
   const items=PCN.map(n=>({name:n,v:bc[n].kg,c:PC[n]})).filter(x=>x.v>0);
-  const kgT=items.reduce((a,x)=>a+x.v,0);
-  const tp={};P.forEach(b=>{tp[b.party]=(tp[b.party]||0)+b.total});
+  const kgT=sum(items,'v');
+  const tp={};cur.forEach(b=>{tp[b.party]=(tp[b.party]||0)+b.total});
   const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const len={daily:10,monthly:7,yearly:4}[period];
-  const gr={};P.forEach(b=>{const k=b.date.slice(0,len);gr[k]=gr[k]||{n:0,kg:0,t:0};gr[k].n++;gr[k].kg+=b.kg;gr[k].t+=b.total});
-  const keys=Object.keys(gr).sort().reverse();
-  return `<div class="kpis">
-    <div class="glass kpi"><span>Patches</span><b>${P.length}</b></div>
+  return `${periodBar()}
+  <div class="kpis">
+    <div class="glass kpi"><span>Parches</span><b>${cur.length}</b></div>
     <div class="glass kpi"><span>Total weight</span><b>${compact(kg)} Kg</b></div>
     <div class="glass kpi"><span>Total amount</span><b>${compact(amt)}</b></div>
     <div class="glass kpi"><span>Avg rate / Kg</span><b>${kg?money(amt/kg):'0.00'}</b></div></div>
-  ${segHtml()}
-  <div class="glass card"><div class="ctitle"><b>Amount · ${plab()}</b><span>${money(ptotal)}</span></div>${barChart(ser)}</div>
-  <div class="glass card"><div class="ctitle"><b>Weight by color</b></div>
-    ${kgT?`<div class="donutwrap">${donut(items,kgT,'Total Kg')}<div class="legend">${items.map(x=>`<div><i style="background:${x.c}"></i><u>${x.name}</u><em>${Math.round(x.v/kgT*100)}%</em></div>`).join('')}</div></div>`:'<div class="mut c">No patches yet</div>'}</div>
-  <div class="glass card"><div class="ctitle"><b>Color-wise summary</b><span>All time</span></div>
-    ${PCN.map(n=>`<div class="lrow"><span class="row" style="gap:8px"><span class="dot" style="background:${PC[n]}"></span><b>${n}</b></span><span class="mut sm">${num(bc[n].kg)} Kg · avg ${bc[n].kg?money(bc[n].amt/bc[n].kg):'0.00'}</span><b>${money(bc[n].amt)}</b></div>`).join('')}</div>
-  <div class="glass card"><div class="ctitle"><b>Top parties</b></div>
-    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No patches yet</div>'}</div>
-  <div class="glass card"><div class="ctitle"><b>${period[0].toUpperCase()+period.slice(1)} summary</b></div>
-    ${keys.length?keys.map(k=>`<div class="lrow"><span>${keyLabel(k)}<span class="mut sm"> · ${gr[k].n} patch(es) · ${num(gr[k].kg)} Kg</span></span><b>${money(gr[k].t)}</b></div>`).join(''):'<div class="mut c">No patches yet</div>'}</div>`;
+  ${cmpCard(L,parcheMetrics)}
+  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${money(amt)}</span></div>${barChart(trend(L,b=>b.total))}</div>
+  <div class="glass card"><div class="ctitle"><b>Weight by color</b><span>${klabel(k)}</span></div>
+    ${kgT?`<div class="donutwrap">${donut(items,kgT,'Total Kg')}<div class="legend">${items.map(x=>`<div><i style="background:${x.c}"></i><u>${x.name}</u><em>${Math.round(x.v/kgT*100)}%</em></div>`).join('')}</div></div>`:'<div class="mut c">No parches in this period</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>Color-wise summary</b><span>${klabel(k)}</span></div>
+    ${PCN.map(n=>`<div class="lrow"><span class="row" style="gap:8px"><span class="dot" style="background:${PC[n]}"></span><b>${n}</b></span><span class="mut sm">${qn(bc[n].kg)} Kg · avg ${bc[n].kg?money(bc[n].amt/bc[n].kg):'0.00'}</span><b>${money(bc[n].amt)}</b></div>`).join('')}</div>
+  <div class="glass card"><div class="ctitle"><b>Top parties</b><span>${klabel(k)}</span></div>
+    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No parches in this period</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>Parche records</b><span>${cur.length}</span></div>
+    ${recs(cur,b=>`<div class="lrow"><div class="grow"><b class="nm" style="font-size:14px">${esc(b.party)}</b><div class="mut sm">${fmtDate(b.date)} · ${b.colors.map(c=>c.name).join(', ')} · ${qn(b.kg)} Kg</div></div><b>${money(b.total)}</b></div>`)}</div>`;
 }
 
 render();
