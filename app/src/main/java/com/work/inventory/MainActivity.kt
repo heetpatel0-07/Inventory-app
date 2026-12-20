@@ -2,17 +2,26 @@ package com.work.inventory
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ContentUris
+import android.content.ContentValues
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.JsResult
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import org.json.JSONObject
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
+    private var pendingJson: String? = null
 
     inner class Bridge {
         @JavascriptInterface
@@ -31,6 +40,62 @@ class MainActivity : Activity() {
                     web.setBackgroundColor(Color.parseColor(bottom))
                 } catch (e: Exception) {
                 }
+            }
+        }
+
+        @JavascriptInterface
+        fun saveBackup(name: String, json: String) {
+            pendingJson = json
+            runOnUiThread {
+                val i = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE)
+                i.type = "application/json"
+                i.putExtra(Intent.EXTRA_TITLE, name)
+                startActivityForResult(i, 101)
+            }
+        }
+
+        @JavascriptInterface
+        fun pickBackup() {
+            runOnUiThread {
+                val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE)
+                i.type = "*/*"
+                startActivityForResult(i, 102)
+            }
+        }
+
+        @JavascriptInterface
+        fun autoBackup(name: String, json: String): String {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return "unsupported"
+            try {
+                val resolver = contentResolver
+                val rel = Environment.DIRECTORY_DOWNLOADS + "/InventoryBackup"
+                val coll = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                var uri: Uri? = null
+                resolver.query(
+                    coll,
+                    arrayOf(MediaStore.MediaColumns._ID),
+                    MediaStore.MediaColumns.DISPLAY_NAME + "=? AND " + MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?",
+                    arrayOf(name, "$rel%"),
+                    null
+                )?.use { c ->
+                    if (c.moveToFirst()) {
+                        uri = ContentUris.withAppendedId(coll, c.getLong(0))
+                    }
+                }
+                if (uri == null) {
+                    val v = ContentValues()
+                    v.put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json")
+                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, rel)
+                    uri = resolver.insert(coll, v)
+                }
+                val u = uri ?: return "error"
+                resolver.openOutputStream(u, "wt")?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
+                return "ok"
+            } catch (e: Exception) {
+                return "error"
             }
         }
     }
@@ -65,6 +130,35 @@ class MainActivity : Activity() {
             }
         }
         web.loadUrl("file:///android_asset/index.html")
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri: Uri? = data?.data
+        if (requestCode == 101) {
+            var ok = false
+            val json = pendingJson
+            if (resultCode == RESULT_OK && uri != null && json != null) {
+                try {
+                    contentResolver.openOutputStream(uri, "wt")?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
+                    ok = true
+                } catch (e: Exception) {
+                }
+            }
+            pendingJson = null
+            web.evaluateJavascript("window.onBackupSaved($ok)", null)
+        } else if (requestCode == 102) {
+            if (resultCode == RESULT_OK && uri != null) {
+                var text: String? = null
+                try {
+                    text = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                } catch (e: Exception) {
+                }
+                val js = if (text != null) "window.onRestoreData(" + JSONObject.quote(text) + ")" else "window.onRestoreData(null)"
+                web.evaluateJavascript(js, null)
+            }
+        }
     }
 
     @Deprecated("Deprecated in Java")
