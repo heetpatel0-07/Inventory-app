@@ -9,13 +9,14 @@
 <style>
 :root{
   --ink:#0f172a;--ink2:#334155;--ink3:#475569;--mut:#64748b;
-  --a1:#7b61ff;--a2:#2f6bff;--blue:#4338ca;--acs:rgba(91,97,255,.4);--ring:rgba(123,97,255,.25);
-  --g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.22);--gb:rgba(255,255,255,.72);--gs:rgba(40,50,110,.14);--gi:rgba(255,255,255,.95);--sh:.5;
-  --in:rgba(255,255,255,.55);--ib:rgba(255,255,255,.85);--chip:rgba(255,255,255,.5);--sub:rgba(255,255,255,.4);--sbd:rgba(255,255,255,.62);
-  --panel1:rgba(255,255,255,.9);--panel2:rgba(255,255,255,.62);--sel:rgba(110,120,150,.2);--segon:rgba(255,255,255,.92);--line:rgba(100,116,139,.16);--hbg:rgba(255,255,255,.34);
+  --a1:#7b61ff;--a2:#2f6bff;--blue:#1d3fbf;--acs:rgba(91,97,255,.4);--ring:rgba(123,97,255,.25);
+  --k1:rgba(255,255,255,.7);--k2:rgba(255,255,255,.44);
+  --g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.22);--gb:rgba(255,255,255,.75);--gs:rgba(40,50,110,.13);--gi:rgba(255,255,255,.95);
+  --in:rgba(255,255,255,.6);--ib:rgba(255,255,255,.85);--chip:rgba(255,255,255,.55);--sub:rgba(255,255,255,.45);--sbd:rgba(255,255,255,.65);
+  --panel1:rgba(255,255,255,.95);--panel2:rgba(246,244,255,.92);--sel:rgba(110,120,150,.2);--lensfill:rgba(255,255,255,.14);--segon:rgba(255,255,255,.92);--line:rgba(100,116,139,.16);--hbg:rgba(255,255,255,.36);
   --amt:#047857;--neg:#dc2626;--buy:#ea580c;
   --pg:#e6e0ff;--bgg:linear-gradient(165deg,#d8f1ff 0%,#e6e0ff 48%,#ffdff0 100%);
-  --o1:#5ec8ff;--o2:#b794ff;--o3:#ff8fc7;--o4:#5eead4;--bo:.55;--so:.92;
+  --o1:#5ec8ff;--o2:#b794ff;--o3:#ff8fc7;--o4:#5eead4;--bo:.55;--so:.85;
   --ios:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
 }
 body[data-theme="fresh"]{--a1:#10b981;--a2:#0f766e;--blue:#0f766e;--acs:rgba(16,185,129,.38);--ring:rgba(16,185,129,.24);--pg:#e6f6f1;--bgg:linear-gradient(165deg,#e3faf1 0%,#e6f4ff 55%,#fff3dc 100%);--o1:#34d399;--o2:#38bdf8;--o3:#fde047;--o4:#2dd4bf}
@@ -24,11 +25,12 @@ body[data-theme="sunset"]{--a1:#f97316;--a2:#e11d48;--blue:#c2410c;--acs:rgba(24
 body[data-theme="midnight"]{color-scheme:dark;
   --ink:#e8eefc;--ink2:#cbd5e1;--ink3:#aab6c9;--mut:#8b9ab3;
   --a1:#6366f1;--a2:#8b5cf6;--blue:#a5b4fc;--acs:rgba(99,102,241,.45);--ring:rgba(129,140,248,.32);
-  --g1:rgba(255,255,255,.14);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.17);--gs:rgba(0,0,0,.45);--gi:rgba(255,255,255,.24);--sh:.2;
+  --k1:rgba(255,255,255,.14);--k2:rgba(255,255,255,.07);
+  --g1:rgba(255,255,255,.14);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.17);--gs:rgba(0,0,0,.45);--gi:rgba(255,255,255,.24);
   --in:rgba(255,255,255,.07);--ib:rgba(255,255,255,.14);--chip:rgba(255,255,255,.09);--sub:rgba(255,255,255,.07);--sbd:rgba(255,255,255,.1);
-  --panel1:rgba(30,34,64,.94);--panel2:rgba(22,25,50,.86);--sel:rgba(255,255,255,.14);--segon:rgba(255,255,255,.2);--line:rgba(255,255,255,.1);--hbg:rgba(16,20,46,.5);
+  --panel1:rgba(30,34,64,.97);--panel2:rgba(22,25,50,.95);--sel:rgba(255,255,255,.14);--lensfill:rgba(255,255,255,.07);--segon:rgba(255,255,255,.2);--line:rgba(255,255,255,.1);--hbg:rgba(16,20,46,.5);
   --amt:#34d399;--neg:#f87171;--buy:#fb923c;--pg:#0b1020;--bgg:linear-gradient(165deg,#0b1020 0%,#14102e 55%,#0d1a2b 100%);
-  --o1:#6366f1;--o2:#a855f7;--o3:#14b8a6;--o4:#3b82f6;--bo:.5;--so:.8}
+  --o1:#6366f1;--o2:#a855f7;--o3:#14b8a6;--o4:#3b82f6;--bo:.5;--so:.75}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -42,29 +44,29 @@ button.lit::before{opacity:1;transition:opacity .06s}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bgg);transition:background .7s}
 .bg i{position:absolute;border-radius:50%;will-change:transform}
 .bg i:nth-child(-n+3){opacity:var(--bo)}
-.bg i:nth-child(1){width:430px;height:430px;left:-160px;top:-40px;background:radial-gradient(circle,var(--o1),transparent 68%);animation:d1 20s ease-in-out infinite alternate}
-.bg i:nth-child(2){width:420px;height:420px;right:-180px;top:240px;background:radial-gradient(circle,var(--o2),transparent 68%);animation:d2 24s ease-in-out infinite alternate}
-.bg i:nth-child(3){width:440px;height:440px;left:-80px;bottom:-170px;background:radial-gradient(circle,var(--o3),transparent 68%);animation:d3 22s ease-in-out infinite alternate}
-.bg i:nth-child(n+4){opacity:var(--so);box-shadow:0 0 60px -6px var(--oc);background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 30%),radial-gradient(circle at 72% 82%,rgba(20,20,80,.22) 0,rgba(20,20,80,0) 60%),var(--oc)}
-.bg i:nth-child(4){--oc:var(--o1);width:120px;height:120px;right:9%;top:13%;animation:f1 17s ease-in-out infinite alternate}
-.bg i:nth-child(5){--oc:var(--o2);width:84px;height:84px;left:9%;top:42%;animation:f2 21s ease-in-out infinite alternate}
-.bg i:nth-child(6){--oc:var(--o3);width:150px;height:150px;right:-34px;bottom:20%;animation:f3 19s ease-in-out infinite alternate}
-.bg i:nth-child(7){--oc:var(--o4);width:96px;height:96px;left:38%;bottom:7%;animation:f1 23s ease-in-out infinite alternate-reverse}
+.bg i:nth-child(1){width:430px;height:430px;left:-160px;top:-40px;background:radial-gradient(circle,var(--o1),transparent 68%);animation:d1 24s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:420px;height:420px;right:-180px;top:240px;background:radial-gradient(circle,var(--o2),transparent 68%);animation:d2 28s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:440px;height:440px;left:-80px;bottom:-170px;background:radial-gradient(circle,var(--o3),transparent 68%);animation:d3 26s ease-in-out infinite alternate}
+.bg i:nth-child(n+4){opacity:var(--so);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 24%),radial-gradient(circle at 50% 50%,var(--oc) 38%,transparent 71%)}
+.bg i:nth-child(4){--oc:var(--o1);width:150px;height:150px;right:6%;top:12%;animation:f1 22s ease-in-out infinite alternate}
+.bg i:nth-child(5){--oc:var(--o2);width:110px;height:110px;left:6%;top:42%;animation:f2 26s ease-in-out infinite alternate}
+.bg i:nth-child(6){--oc:var(--o3);width:190px;height:190px;right:-50px;bottom:20%;animation:f3 24s ease-in-out infinite alternate}
+.bg i:nth-child(7){--oc:var(--o4);width:120px;height:120px;left:36%;bottom:6%;animation:f1 28s ease-in-out infinite alternate-reverse}
 body.nomo .bg i{animation:none}
 @keyframes d1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(70px,50px,0) scale(1.18)}}
 @keyframes d2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-80px,-40px,0) scale(1.12)}}
 @keyframes d3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-70px,0) scale(1.2)}}
-@keyframes f1{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-60px,90px,0) rotate(20deg)}}
+@keyframes f1{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,90px,0)}}
 @keyframes f2{from{transform:translate3d(0,0,0)}to{transform:translate3d(90px,-80px,0)}}
 @keyframes f3{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50px,-120px,0)}}
 
-.glass{--bl:22px;position:relative;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(var(--bl)) saturate(190%) brightness(1.04);backdrop-filter:blur(var(--bl)) saturate(190%) brightness(1.04);border:1px solid var(--gb);box-shadow:0 10px 34px var(--gs),inset 0 1px 0 var(--gi),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 0 22px rgba(255,255,255,.07);border-radius:26px}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 68%,rgba(255,255,255,.16) 100%);opacity:var(--sh)}
+.glass{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,0) 42%),linear-gradient(135deg,var(--k1),var(--k2));border:1px solid var(--gb);box-shadow:0 8px 26px var(--gs),inset 0 1px 0 var(--gi),inset 0 -1px 0 rgba(255,255,255,.16);border-radius:26px}
+body.fb .glass{background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%)}
 .ic{width:22px;height:22px;flex:none}
 
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:none}}
-@keyframes slideIn{from{opacity:0;transform:translateX(40px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes slideBack{from{opacity:0;transform:translateX(-40px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
 @keyframes popIn{from{opacity:.4;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes growy{from{transform:scaleY(0);opacity:.3}to{transform:none;opacity:1}}
@@ -72,14 +74,13 @@ body.nomo .bg i{animation:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes donutIn{from{opacity:0;transform:rotate(-120deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes itemIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.rise{animation:rise .65s var(--ios) backwards;animation-delay:calc(var(--i,0)*55ms)}
-.page.fwd{animation:slideIn .55s var(--ios) backwards}
-.page.bck{animation:slideBack .5s var(--ios) backwards}
+.rise{animation:rise .6s var(--ios) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.page.fwd .rise{animation-name:slideIn}
+.page.bck .rise{animation-name:slideBack}
 .pop{animation:popIn .45s var(--spring)}
-.tabbar button.on svg{animation:pop .55s var(--spring)}
 
 .page{padding:0 14px}
-.head{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -14px 14px;padding:16px 18px 12px;background:var(--hbg);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border-bottom:1px solid var(--gb);border-radius:0 0 28px 28px;box-shadow:0 8px 28px var(--gs)}
+.head{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -14px 14px;padding:16px 18px 12px;background:var(--hbg);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border-bottom:1px solid var(--gb);border-radius:0 0 28px 28px;box-shadow:0 8px 24px var(--gs)}
 .head .l{display:flex;align-items:center;gap:12px;min-width:0}
 .head.sub{justify-content:flex-start}
 h1{margin:0;font-size:28px;letter-spacing:-.5px}
@@ -229,15 +230,23 @@ label i{font-weight:400;color:var(--mut)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
 .empty .cta{width:auto;padding:12px 24px;margin-top:14px}
 
-.tabbar{--bl:32px;position:fixed;left:16px;right:16px;bottom:16px;height:68px;border-radius:34px;display:flex;padding:6px;z-index:20;transition:transform .6s var(--ios)}
-.tabbar.away,body.kb .tabbar{transform:translateY(150px)}
-.ind{position:absolute;top:6px;bottom:6px;left:6px;width:60px;border-radius:28px;background:var(--sel);box-shadow:inset 0 1px 1px var(--gi),inset 0 -1px 2px rgba(0,0,0,.07),0 3px 12px rgba(0,0,0,.1);will-change:transform}
-.tabbar button{flex:1;position:relative;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;z-index:1}
-.tabbar button.on{color:var(--blue)}
+/* ---- liquid glass tab bar ---- */
+#tabwrap{position:fixed;left:16px;right:16px;bottom:16px;height:68px;z-index:20;transition:transform .6s var(--ios)}
+#tabwrap.away,body.kb #tabwrap{transform:translateY(150px)}
+.tabbar{position:absolute;inset:0;border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.26));-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.06);backdrop-filter:blur(26px) saturate(190%) brightness(1.06);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 34px var(--gs),inset 1.5px 1.5px 2px rgba(255,238,180,.55),inset -1.5px -1.5px 2px rgba(150,190,255,.5),inset 0 1px 0 rgba(255,255,255,.9)}
+body[data-theme="midnight"] .tabbar{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border-color:rgba(255,255,255,.2)}
+.lens{position:absolute;left:6px;top:6px;width:60px;height:56px;border-radius:999px;background:var(--sel);box-shadow:inset 0 1px 1px var(--gi),inset 0 -1px 2px rgba(0,0,0,.07),inset 0 0 0 1px rgba(0,0,0,0),0 2px 8px rgba(0,0,0,0);transition:background .4s,box-shadow .4s;pointer-events:none}
+.lens.go{background:var(--lensfill);box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -2px 10px rgba(0,0,0,.12),inset 0 0 0 1px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.2)}
+.tl{position:absolute;inset:0;display:flex;padding:6px}
+.tl button{flex:1;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;overflow:visible}
+.tl button::before{display:none}
+.tl button:active{transform:none}
+.tl.hi{pointer-events:none;clip-path:inset(0 0 0 0)}
+.tl.hi button{color:var(--blue)}
 
 #sheet{position:fixed;inset:0;z-index:50;pointer-events:none}
 #sheet .scrim{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;transition:opacity .45s var(--ios)}
-#sheet .panel{--bl:30px;position:absolute;left:10px;right:10px;bottom:10px;border-radius:32px;padding:18px;transform:translateY(120%);transition:transform .6s var(--ios);background:linear-gradient(135deg,var(--panel1),var(--panel2))}
+#sheet .panel{position:absolute;left:10px;right:10px;bottom:10px;border-radius:32px;padding:18px;transform:translateY(120%);transition:transform .6s var(--ios);background:linear-gradient(135deg,var(--panel1),var(--panel2));border:1px solid var(--gb);box-shadow:0 20px 60px rgba(0,0,0,.25),inset 0 1px 0 var(--gi)}
 #sheet.open{pointer-events:auto}
 #sheet.open .scrim{opacity:1}
 #sheet.open .panel{transform:none}
@@ -246,18 +255,18 @@ label i{font-weight:400;color:var(--mut)}
 
 #drawer{position:fixed;inset:0;z-index:70;pointer-events:none}
 #drawer .scrim{position:absolute;inset:0;background:rgba(15,23,42,.4);opacity:0;transition:opacity .45s var(--ios)}
-.dpanel{--bl:32px;position:absolute;left:10px;top:10px;bottom:10px;width:min(320px,86%);padding:22px 14px;transform:translateX(-115%);transition:transform .6s var(--ios);background:linear-gradient(135deg,var(--panel1),var(--panel2));display:flex;flex-direction:column;gap:8px;border-radius:32px;overflow-y:auto}
+.dpanel{position:absolute;left:10px;top:10px;bottom:10px;width:min(320px,86%);padding:22px 14px;transform:translateX(-115%);transition:transform .6s var(--ios);background:linear-gradient(135deg,var(--panel1),var(--panel2));border:1px solid var(--gb);box-shadow:0 20px 60px rgba(0,0,0,.28),inset 0 1px 0 var(--gi);display:flex;flex-direction:column;gap:8px;border-radius:32px;overflow-y:auto}
 #drawer.open{pointer-events:auto}
 #drawer.open .scrim{opacity:1}
 #drawer.open .dpanel{transform:none}
-#drawer.open .dpanel>*{animation:itemIn .6s var(--ios) backwards;animation-delay:calc(var(--k,0)*50ms + .1s)}
-.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 16px}
+#drawer.open .dpanel>*{animation:itemIn .6s var(--ios) backwards;animation-delay:calc(var(--k,0)*45ms + .1s)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 12px}
 .brand .logo{width:50px;height:50px;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px var(--acs)}
 .logo svg,#splash .sl svg{width:100%;height:100%;display:block}
 .brand b{display:block;font-size:19px}
 .brand span{font-size:12.5px;color:var(--mut)}
 .dlabel{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--mut);padding:4px 12px}
-.ditem{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid transparent;background:none;padding:12px;border-radius:22px;color:var(--ink);width:100%;flex:none}
+.ditem{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid transparent;background:none;padding:11px 12px;border-radius:22px;color:var(--ink);width:100%;flex:none}
 .ditem .di{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--chip);color:var(--mut);flex:none;transition:background .3s,color .3s}
 .ditem b{display:block;font-size:16px}
 .ditem span{display:block;font-size:12px;color:var(--mut);margin-top:1px}
@@ -266,7 +275,7 @@ label i{font-weight:400;color:var(--mut)}
 .themes{display:flex;gap:12px;padding:6px 12px;flex:none}
 .swt{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.18);padding:0}
 .swt.on{outline:3px solid var(--a1);outline-offset:3px}
-.tgl{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:14px;font-weight:600;flex:none}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font-size:14px;font-weight:600;flex:none}
 .sw2{width:52px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;padding:0;flex:none}
 .sw2::before{display:none}
 .sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .45s var(--spring)}
@@ -292,7 +301,12 @@ label i{font-weight:400;color:var(--mut)}
 <body data-theme="aurora">
 <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="app"></div>
-<nav class="tabbar glass" id="tabbar"></nav>
+<div id="tabwrap">
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="lens" id="lens"></div>
+  <div class="tl" id="tbase"></div>
+  <div class="tl hi" id="thi" aria-hidden="true"></div>
+</div>
 <div id="sheet"></div>
 <div id="drawer"></div>
 <div id="splash"></div>
@@ -303,7 +317,10 @@ const KEY='inv_v1';
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){db={}}
 db.products=db.products||[];db.sales=db.sales||[];db.patches=db.patches||[];db.box=db.box||[];db.others=db.others||[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save data')}};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let abT=null,autoOn=lsGet('inv_auto')!=='0',useFb=lsGet('inv_fb')==='1',lastAutoRes='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save data')}scheduleAuto()};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -340,6 +357,7 @@ const I={
   chart:svg('<path d="M5 20v-8M12 20V4M19 20V9"/>'),
   layers:svg('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>'),
   swap:svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
+  shield:svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'),
   plus:svg('<path d="M12 5v14M5 12h14"/>'),
   back:svg('<path d="M15 5l-7 7 7 7"/>'),
   menu:svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
@@ -361,12 +379,13 @@ const PSEC={grind:{key:'patches',short:'Grinding',type:'grinding',emoji:'⚙️'
 const plist=()=>db[PSEC[sec].key];
 
 let sec='sell';
-try{const s=localStorage.getItem('inv_sec');if(['sell','grind','box','others'].includes(s))sec=s;else if(s==='patches')sec='grind'}catch(e){}
+try{const s=lsGet('inv_sec');if(['sell','grind','box','others'].includes(s))sec=s;else if(s==='patches')sec='grind'}catch(e){}
 const tabs={sell:'products',grind:'history',box:'history',others:'history'};
 let sel=null,addUnit='Kg',srchP='',srchH='',srchB='',srchO='',ofl='all',pf=null,ef=null,soft=false,still=false,savedY=0;
 const rp={mode:'month',day:today(),month:today().slice(0,7),year:today().slice(0,4)};
+const rq={m:'amt',u:''};
 const route=()=>location.hash.slice(1);
-const FORMS=/^(add|padd|oadd|pedit\/.+|oedit\/.+)$/;
+const FORMS=/^(add|padd|oadd|backup|pedit\/.+|oedit\/.+)$/;
 const go=h=>{if(FORMS.test(h))savedY=window.scrollY;location.hash=h};
 const back=()=>{if(history.length>1)history.back();else location.hash=''};
 
@@ -388,39 +407,47 @@ const THEMES=[
   ['midnight','Midnight','linear-gradient(135deg,#1e1b4b,#6366f1)','#0b1020','#0d1a2b',0]
 ];
 let theme='aurora',motion=true;
-try{const t=localStorage.getItem('inv_theme');if(THEMES.some(x=>x[0]===t))theme=t;motion=localStorage.getItem('inv_motion')!=='0'}catch(e){}
+try{const t=lsGet('inv_theme');if(THEMES.some(x=>x[0]===t))theme=t;motion=lsGet('inv_motion')!=='0'}catch(e){}
 function applyTheme(){
   document.body.dataset.theme=theme;
   document.body.classList.toggle('nomo',!motion);
+  document.body.classList.toggle('fb',useFb);
   document.querySelectorAll('.swt').forEach(b=>b.classList.toggle('on',b.dataset.th===theme));
   const m=$('#motbtn');if(m)m.classList.toggle('on',motion);
+  const f=$('#fbbtn');if(f)f.classList.toggle('on',useFb);
   const t=THEMES.find(x=>x[0]===theme);
   try{if(window.Android&&Android.bars)Android.bars(t[3],t[4],!!t[5])}catch(e){}
 }
-function setTheme(t){theme=t;try{localStorage.setItem('inv_theme',t)}catch(e){}applyTheme()}
-function toggleMotion(){motion=!motion;try{localStorage.setItem('inv_motion',motion?'1':'0')}catch(e){}applyTheme()}
+function setTheme(t){theme=t;lsSet('inv_theme',t);applyTheme()}
+function toggleMotion(){motion=!motion;lsSet('inv_motion',motion?'1':'0');applyTheme()}
+function toggleFb(){useFb=!useFb;lsSet('inv_fb',useFb?'1':'0');applyTheme()}
 
 /* ---------- drawer ---------- */
 $('#drawer').innerHTML=`<div class="scrim" onclick="back()"></div>
-<aside class="dpanel glass">
+<aside class="dpanel">
   <div class="brand" style="--k:0"><div class="logo">${LOGO}</div><div><b>Inventory</b><span>Work manager</span></div></div>
   <div class="dlabel" style="--k:1">SECTIONS</div>
   ${SECS.map((s,i)=>`<button class="ditem" style="--k:${i+2}" data-s="${s[0]}" onclick="pickSec('${s[0]}')"><div class="di">${s[3]}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></button>`).join('')}
-  <div class="dlabel" style="--k:6;margin-top:6px">THEME</div>
-  <div class="themes" style="--k:7">${THEMES.map(t=>`<button class="swt" data-th="${t[0]}" style="background:${t[2]}" onclick="setTheme('${t[0]}')" aria-label="${t[1]}"></button>`).join('')}</div>
-  <div class="tgl" style="--k:8"><span>Animated background</span><button class="sw2" id="motbtn" onclick="toggleMotion()" aria-label="Toggle background motion"></button></div>
-  <div class="dfoot" style="--k:9">Data is saved on this phone</div>
+  <div class="dlabel" style="--k:6;margin-top:4px">DATA</div>
+  <button class="ditem" style="--k:7" onclick="openBackup()"><div class="di">${I.shield}</div><div><b>Backup &amp; Restore</b><span id="bkSub">Keep your data safe</span></div></button>
+  <div class="dlabel" style="--k:8;margin-top:4px">LOOK &amp; FEEL</div>
+  <div class="themes" style="--k:9">${THEMES.map(t=>`<button class="swt" data-th="${t[0]}" style="background:${t[2]}" onclick="setTheme('${t[0]}')" aria-label="${t[1]}"></button>`).join('')}</div>
+  <div class="tgl" style="--k:10"><span>Animated background</span><button class="sw2" id="motbtn" onclick="toggleMotion()" aria-label="Toggle background motion"></button></div>
+  <div class="tgl" style="--k:11"><span>Glass blur on cards<br><small class="mut" style="font-weight:500">Prettier, but slower</small></span><button class="sw2" id="fbbtn" onclick="toggleFb()" aria-label="Toggle blur on cards"></button></div>
+  <div class="dfoot" style="--k:12">Data is saved on this phone</div>
 </aside>`;
 function renderDrawer(r){
   $('#drawer').classList.toggle('open',r==='menu');
   document.querySelectorAll('.ditem').forEach(b=>b.classList.toggle('on',b.dataset.s===sec));
+  const s=$('#bkSub');if(s)s.textContent=bkSub();
 }
 function pickSec(s){
   sec=s;srchB='';srchO='';ofl='all';pf=null;ef=null;
-  try{localStorage.setItem('inv_sec',s)}catch(e){}
+  lsSet('inv_sec',s);
   jump(0);
   if(route()==='menu')back();else render();
 }
+function openBackup(){savedY=window.scrollY;location.replace('#backup')}
 
 /* ---------- shared header ---------- */
 const head=(t,s,r='')=>`<div class="head"><div class="l"><button class="fab ghost mb" onclick="go('menu')" aria-label="Menu">${I.menu}</button><div><h1>${t}</h1><p>${s}</p></div></div>${r}</div>`;
@@ -428,10 +455,10 @@ const subHead=(t,s)=>`<div class="head sub"><div class="l"><button class="fab gh
 const plusBtn=(h,l)=>`<button class="fab" onclick="go('${h}')" aria-label="${l}">${I.plus}</button>`;
 
 /* ---------- animation helpers ---------- */
-const FULL='.page .head,.page .search,.page .seg,.page .pnav,.page .kpi,.page .card,.page .dh,.page .picks,.page .total,.page .empty,.page>.cta,.page>.addrow';
+const FULL='.page .search,.page .seg,.page .pnav,.page .kpi,.page .card,.page .dh,.page .picks,.page .total,.page .empty,.page>.cta,.page>.addrow,.page>.chips';
 const PART='.page .kpi,.page .card,.page .dh,.page .picks,.page .total,.page .empty,.page>.cta,.page>.addrow';
 function stagger(){
-  document.querySelectorAll(soft?PART:FULL).forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,14));el.classList.add('rise')});
+  document.querySelectorAll(soft?PART:FULL).forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,12));el.classList.add('rise')});
   soft=false;
 }
 function countUp(){
@@ -457,31 +484,55 @@ function leaveThen(el,fn){
   setTimeout(fn,360);
 }
 
-/* ---------- tab bar ---------- */
-let built='',indIdx=-1;
+/* ---------- liquid glass tab bar ---------- */
+let built='',indIdx=-1,curRect=null;
 const kind=()=>sec==='sell'?'sell':'p';
 const TB=()=>kind()==='sell'?STABS:PTABS;
+const TBH=68;
+const slot=()=>{const W=$('#tabwrap').clientWidth,n=TB().length;return{W,n,w:(W-12)/n,H:TBH}};
+const rIdle=(i,S)=>({x:6+i*S.w,y:6,w:S.w,h:S.H-12});
+const rGrow=(cx,S,extra)=>{const w=S.w*1.3+(extra||0),h=S.H-12+20;return{x:cx-w/2,y:-4,w,h}};
+const clipOf=(r,S)=>`inset(${Math.max(r.y,0)}px ${Math.max(S.W-r.x-r.w,0)}px ${Math.max(S.H-r.y-r.h,0)}px ${Math.max(r.x,0)}px round ${r.h/2}px)`;
 function buildTabbar(){
   if(built===kind())return;
-  built=kind();indIdx=-1;
+  built=kind();indIdx=-1;curRect=null;
   const T=TB();
-  $('#tabbar').innerHTML='<div class="ind" id="ind"></div>'+T.map(t=>`<button data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join('');
+  $('#tbase').innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[2]}<span>${t[1]}</span></button>`).join('');
+  $('#thi').innerHTML=T.map(t=>`<button type="button" tabindex="-1">${t[2]}<span>${t[1]}</span></button>`).join('');
 }
-function moveInd(i){
-  const ind=$('#ind'),bar=$('#tabbar'),n=TB().length,w=(bar.clientWidth-12)/n;
-  ind.style.width=w+'px';
-  const to=i*w;
-  if(indIdx>=0&&indIdx!==i){
-    const from=indIdx*w,dist=Math.abs(to-from)/w;
-    ind.animate([
-      {transform:`translateX(${from}px) scale(1,1)`},
-      {transform:`translateX(${(from+to)/2}px) scale(${1+Math.min(dist*.14,.34)},.88)`,offset:.45},
-      {transform:`translateX(${to}px) scale(1,1)`}
-    ],{duration:620,easing:'cubic-bezier(.34,1.3,.64,1)'});
-  }
-  ind.style.transform=`translateX(${to}px)`;
-  indIdx=i;
+function putRect(r){
+  const S=slot(),l=$('#lens');
+  l.style.left=r.x+'px';l.style.top=r.y+'px';l.style.width=r.w+'px';l.style.height=r.h+'px';
+  $('#thi').style.clipPath=clipOf(r,S);
+  curRect=r;
 }
+function visRect(){
+  const l=$('#lens').getBoundingClientRect(),w=$('#tabwrap').getBoundingClientRect();
+  return {x:l.left-w.left,y:l.top-w.top,w:l.width,h:l.height};
+}
+function glide(to){
+  const S=slot(),lens=$('#lens'),hi=$('#thi');
+  const A=visRect(),B=rIdle(to,S);
+  lens.getAnimations().forEach(a=>a.cancel());hi.getAnimations().forEach(a=>a.cancel());
+  const dist=Math.abs((B.x+B.w/2)-(A.x+A.w/2))/S.w;
+  const cx=(A.x+A.w/2)+((B.x+B.w/2)-(A.x+A.w/2))*.62;
+  const G=rGrow(cx,S,dist*S.w*.22);
+  lens.classList.add('go');clearTimeout(glide.t);glide.t=setTimeout(()=>lens.classList.remove('go'),430);
+  const T=[0,.4,1],opt={duration:720,easing:'cubic-bezier(.25,1.12,.4,1)'};
+  lens.animate([A,G,B].map((r,i)=>({left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',offset:T[i]})),opt);
+  hi.animate([A,G,B].map((r,i)=>({clipPath:clipOf(r,S),offset:T[i]})),opt);
+  putRect(B);
+  setTimeout(()=>{
+    const b=$('#thi').children[to];
+    if(b&&b.firstElementChild)b.firstElementChild.animate([{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  },300);
+}
+function placeLens(i){
+  if(i===indIdx)return;
+  if(indIdx<0||!curRect){putRect(rIdle(i,slot()));indIdx=i;return}
+  glide(i);indIdx=i;
+}
+window.addEventListener('resize',()=>{if(indIdx>=0)putRect(rIdle(indIdx,slot()))});
 function setTab(t){tabs[sec]=t;jump(0);render()}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 
@@ -495,11 +546,11 @@ function render(){
   lr=r;lk=key;
   if(same&&!still&&((isOv(r)&&(prev===''||isOv(prev)))||(isOv(prev)&&r===''))){renderSheet(r);renderDrawer(r);return}
   buildTabbar();
-  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
-  moveInd(Math.max(T.findIndex(t=>t[0]===cur),0));
+  placeLens(Math.max(T.findIndex(t=>t[0]===cur),0));
   const isP=sec==='grind'||sec==='box';
   let fwd=false;
-  if(r==='add'&&sec==='sell'){viewAdd();fwd=true}
+  if(r==='backup'){viewBackup();fwd=true}
+  else if(r==='add'&&sec==='sell'){viewAdd();fwd=true}
   else if(r==='padd'&&isP){viewPAdd(null);fwd=true}
   else if(pm&&isP){viewPAdd(pm[1]);fwd=true}
   else if(r==='oadd'&&sec==='others'){viewOAdd(null);fwd=true}
@@ -507,7 +558,7 @@ function render(){
   else if(sec==='sell')({products:viewProducts,sell:viewSell,history:viewHistory,reports:viewReports})[cur]();
   else if(isP)viewParches();
   else viewOthers();
-  $('#tabbar').classList.toggle('away',fwd);
+  $('#tabwrap').classList.toggle('away',fwd);
   const p=$('.page');
   if(!still){
     if(p&&fwd){p.classList.add('fwd');jump(0)}
@@ -528,6 +579,85 @@ function stockStr(){
   const m={};db.products.forEach(p=>{m[p.unit]=(m[p.unit]||0)+p.qty});
   const e=Object.entries(m).filter(x=>x[1]>0);
   return e.length?e.map(x=>qn(x[1])+' '+esc(x[0])).join(' · '):'0';
+}
+
+/* ======================= BACKUP & RESTORE ======================= */
+const hasNative=()=>!!(window.Android&&typeof Android.saveBackup==='function');
+const hasData=()=>db.products.length+db.sales.length+db.patches.length+db.box.length+db.others.length>0;
+const payload=()=>JSON.stringify({app:'inventory',v:3,saved:new Date().toISOString(),data:db});
+function ago(t){
+  if(!t)return 'never';
+  const m=Math.floor((Date.now()-t)/60000);
+  if(m<1)return 'just now';
+  if(m<60)return m+' min ago';
+  const h=Math.floor(m/60);
+  if(h<24)return h+' hour'+(h>1?'s':'')+' ago';
+  const d=Math.floor(h/24);
+  return d+' day'+(d>1?'s':'')+' ago';
+}
+function bkSub(){const le=+lsGet('inv_lastexp')||0;return le?'Last saved '+ago(le):'Save your data safely'}
+function scheduleAuto(){clearTimeout(abT);abT=setTimeout(runAuto,4000)}
+function runAuto(){
+  if(!autoOn||!hasNative()||typeof Android.autoBackup!=='function'||!hasData())return;
+  try{
+    lastAutoRes=Android.autoBackup('Inventory-auto-'+today()+'.json',payload());
+    if(lastAutoRes==='ok')lsSet('inv_lastauto',String(Date.now()));
+  }catch(e){lastAutoRes='error'}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)runAuto()});
+function exportBackup(){
+  if(!hasNative())return toast('Open the installed app to save backups');
+  Android.saveBackup('Inventory-backup-'+today()+'.json',payload());
+}
+window.onBackupSaved=ok=>{
+  if(ok){lsSet('inv_lastexp',String(Date.now()));toast('Backup saved ✓')}else toast('Backup was not saved');
+  if(route()==='backup'){still=true;render()}
+};
+function importBackup(){
+  if(!hasNative())return toast('Open the installed app to restore');
+  Android.pickBackup();
+}
+window.onRestoreData=text=>{
+  if(!text)return toast('Could not read that file');
+  let o;
+  try{o=JSON.parse(text)}catch(e){return toast('This is not a valid backup file')}
+  const d=o&&o.data?o.data:o;
+  const keys=['products','sales','patches','box','others'];
+  if(!d||!keys.some(k=>Array.isArray(d[k])))return toast('This is not an Inventory backup');
+  const c=k=>Array.isArray(d[k])?d[k].length:0;
+  if(!confirm('Replace ALL data on this phone with this backup?\n\nProducts: '+c('products')+'\nSales: '+c('sales')+'\nGrinding: '+c('patches')+'\nBox: '+c('box')+'\nOthers: '+c('others')))return;
+  try{lsSet('inv_prev',JSON.stringify(db))}catch(e){}
+  keys.forEach(k=>{db[k]=Array.isArray(d[k])?d[k]:[]});
+  save();toast('Backup restored ✓');
+  still=true;render();
+};
+function toggleAuto(){
+  autoOn=!autoOn;lsSet('inv_auto',autoOn?'1':'0');
+  if(autoOn)runAuto();
+  still=true;render();
+}
+function viewBackup(){
+  const le=+lsGet('inv_lastexp')||0,la=+lsGet('inv_lastauto')||0,nat=hasNative();
+  const row=(l,n)=>`<div class="lrow"><span>${l}</span><b>${n}</b></div>`;
+  $('#app').innerHTML=`<div class="page">
+  ${subHead('Backup &amp; Restore','Never lose your data')}
+  ${nat?'':`<div class="glass card"><b>Backups work in the installed app only.</b><div class="mut sm" style="margin-top:4px">You are viewing the app in a browser.</div></div>`}
+  <div class="glass card"><div class="sec">Data on this phone</div>
+    ${row('Products',db.products.length)}${row('Sales',db.sales.length)}${row('Grinding parches',db.patches.length)}${row('Box parches',db.box.length)}${row('Others entries',db.others.length)}</div>
+  <div class="glass card"><div class="sec">Save a backup file</div>
+    <div class="mut sm" style="margin:4px 0 12px">One file with everything. In the save screen choose <b>Google Drive</b> to keep it in the cloud, or <b>Downloads</b>.</div>
+    <button class="cta" style="margin:0" onclick="exportBackup()">Save backup file</button>
+    <div class="mut sm" style="margin-top:10px">Last saved: <b>${ago(le)}</b></div></div>
+  <div class="glass card"><div class="row"><div class="grow"><div class="sec">Automatic daily copy</div>
+    <div class="mut sm" style="margin-top:2px">Saves a copy to <b>Downloads/InventoryBackup</b> after every change. It stays on your phone even if you delete the app (Android 10 or newer).</div></div>
+    <button class="sw2 ${autoOn?'on':''}" onclick="toggleAuto()" aria-label="Toggle automatic backup"></button></div>
+    <div class="mut sm" style="margin-top:10px">Last automatic copy: <b>${ago(la)}</b></div></div>
+  <div class="glass card"><div class="sec">Restore from a backup</div>
+    <div class="mut sm" style="margin:4px 0 12px">Pick a backup file. Your current data on this phone will be replaced.</div>
+    <button class="pill big" style="width:100%" onclick="importBackup()">Restore from backup file</button></div>
+  <div class="glass card"><div class="sec">If you delete the app or change phone</div>
+    <div class="mut sm" style="margin-top:6px;line-height:1.6">1. Install the app again<br>2. Open Menu → Backup &amp; Restore<br>3. Tap <b>Restore from backup file</b><br>4. Pick the newest file from <b>Downloads/InventoryBackup</b> or from Google Drive</div></div>
+  </div>`;
 }
 
 /* ======================= SELL SECTION ======================= */
@@ -598,7 +728,7 @@ function renderSheet(r){
   if(!p){s.classList.remove('open');s.dataset.id='';return}
   if(s.dataset.id!==p.id){
     s.dataset.id=p.id;
-    s.innerHTML=`<div class="scrim" onclick="back()"></div><div class="panel glass"><div class="grab"></div>
+    s.innerHTML=`<div class="scrim" onclick="back()"></div><div class="panel"><div class="grab"></div>
     <h2>Edit ${esc(p.name)}</h2><div class="mut sm">Update price and stock</div>
     <div class="two"><div><label>Price per ${esc(p.unit)}</label><input class="in" id="ep" type="number" inputmode="decimal" step="any" value="${p.price}"></div>
     <div><label>Stock (${esc(p.unit)})</label><input class="in" id="eq" type="number" inputmode="decimal" step="any" value="${p.qty}"></div></div>
@@ -713,6 +843,8 @@ function shiftP(d){soft=true;rp[rp.mode]=shiftKey(pkey(),d);render()}
 function setDay(v){if(v){soft=true;rp.day=v;render()}}
 function setMPart(v){soft=true;rp.month=rp.month.slice(0,4)+'-'+pad(v);render()}
 function setYPart(v){soft=true;if(rp.mode==='month')rp.month=v+rp.month.slice(4);else rp.year=String(v);render()}
+function setRM(m){soft=true;rq.m=m;render()}
+function setRU(u){soft=true;rq.u=u;render()}
 function yearOpts(selY){
   const ys=new Set([...db.sales,...db.patches,...db.box,...db.others].map(r=>+r.date.slice(0,4)));
   const cy=new Date().getFullYear();
@@ -727,6 +859,13 @@ function periodBar(){
   else mid=`<select class="in" onchange="setYPart(this.value)">${yearOpts(rp.year)}</select>`;
   return seg+`<div class="glass pnav"><button class="pb" onclick="shiftP(-1)" aria-label="Previous">‹</button><div class="pmid">${mid}</div><button class="pb" onclick="shiftP(1)" aria-label="Next">›</button></div>`;
 }
+function metricBar(us,ql){
+  if(rq.m==='qty'&&us.length&&!us.includes(rq.u))rq.u=us[0];
+  const seg=`<div class="glass seg"><button class="${rq.m==='amt'?'on':''}" onclick="setRM('amt')">Amount</button><button class="${rq.m==='qty'?'on':''}" onclick="setRM('qty')">${ql}</button></div>`;
+  const ch=rq.m==='qty'&&us.length>1?`<div class="chips" style="margin:-2px 0 12px">${us.map(u=>`<button class="chip ${u===rq.u?'on':''}" onclick="setRU('${u}')">${esc(u)}</button>`).join('')}</div>`:'';
+  return seg+ch;
+}
+const mfmt=v=>rq.m==='qty'?qn(v)+' '+esc(rq.u):money(v);
 function bk(){
   const out=[],k=pkey();
   if(rp.mode==='day'){for(let i=6;i>=0;i--){const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)-i);out.push({k:ymd(d),label:DAY[d.getDay()]})}}
@@ -735,8 +874,8 @@ function bk(){
   return out;
 }
 const trend=(list,val)=>bk().map(x=>({...x,v:list.filter(r=>r.date.startsWith(x.k)).reduce((a,r)=>a+val(r),0)}));
-const trend2=list=>bk().map(x=>{const l=list.filter(r=>r.date.startsWith(x.k));return {...x,s:sum(l.filter(e=>e.type==='sell'),'total'),b:sum(l.filter(e=>e.type==='buy'),'total')}});
-const trendTitle=()=>rp.mode==='day'?'Last 7 days':rp.mode==='month'?'Daily · '+klabel(pkey()):'Monthly · '+pkey();
+const trend2=(list,val)=>bk().map(x=>{const l=list.filter(r=>r.date.startsWith(x.k));return {...x,s:sum(l.filter(e=>e.type==='sell'),val),b:sum(l.filter(e=>e.type==='buy'),val)}});
+const trendTitle=()=>(rp.mode==='day'?'Last 7 days':rp.mode==='month'?'Daily · '+klabel(pkey()):'Monthly · '+pkey());
 function barChart(s){
   const W=320,H=180,L=8,R=8,T=22,B=26,n=s.length,max=Math.max(...s.map(x=>x.v),0);
   if(!max)return `<div class="mut c">No data in this period</div>`;
@@ -802,6 +941,7 @@ function cmpCard(list,mf){
   }).join('');
   return `<div class="glass card"><div class="ctitle"><b>Compare</b><span>vs previous ${rp.mode}</span></div>${rows}</div>`;
 }
+const cmpLine=(lab,c,p,f)=>`<div class="cmr" style="margin-top:6px"><div><small>${lab} · ${klabel(pkey())}</small><b>${f(c)}</b></div><div><small>${klabel(shiftKey(pkey(),-1))}</small><span class="pv">${f(p)}</span></div>${delta(c,p)}</div>`;
 function recs(items,fn){
   const s=[...items].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   if(!s.length)return '<div class="mut c">No records in this period</div>';
@@ -819,24 +959,27 @@ const sellMetrics=l=>{
   ];
 };
 function prodCmp(){
-  const k=pkey(),pk=shiftKey(k,-1);
+  const k=pkey(),pk=shiftKey(k,-1),Q=rq.m==='qty';
   const agg=pre=>{const m={};db.sales.filter(s=>s.date.startsWith(pre)).forEach(s=>{const x=s.pname+'|'+s.unit;m[x]=m[x]||{n:s.pname,u:s.unit,q:0,a:0};m[x].q+=s.qty;m[x].a+=s.total});return m};
   const A=agg(k),B=agg(pk);
-  const keys=[...new Set([...Object.keys(A),...Object.keys(B)])].sort((x,y)=>((A[y]||{}).q||0)-((A[x]||{}).q||0));
+  const f=o=>o?(Q?o.q:o.a):0;
+  const keys=[...new Set([...Object.keys(A),...Object.keys(B)])].sort((x,y)=>f(A[y])-f(A[x]));
   const rows=keys.map(x=>{
-    const a=A[x]||{q:0,a:0},b=B[x]||{q:0,a:0},m=A[x]||B[x];
-    const mx=Math.max(a.q,b.q)||1;
-    return `<div class="cm"><div class="cml">${esc(m.n)}</div>
-    <div class="cmr"><div><small>${klabel(k)}</small><b>${qn(a.q)} ${esc(m.u)}</b></div><div><small>${klabel(pk)}</small><span class="pv">${qn(b.q)} ${esc(m.u)}</span></div>${delta(a.q,b.q)}</div>
-    <div class="cb"><i style="width:${a.q/mx*100}%"></i></div><div class="cb p"><i style="width:${b.q/mx*100}%"></i></div></div>`;
+    const a=A[x]||{q:0,a:0},b=B[x]||{q:0,a:0},m=A[x]||B[x],u=esc(m.u);
+    const pa=Q?a.q:a.a,pb=Q?b.q:b.a,mx=Math.max(pa,pb)||1;
+    return `<div class="cm"><div class="cml">${esc(m.n)}</div>${cmpLine('Quantity',a.q,b.q,v=>qn(v)+' '+u)}${cmpLine('Amount',a.a,b.a,money)}
+    <div class="cb"><i style="width:${pa/mx*100}%"></i></div><div class="cb p"><i style="width:${pb/mx*100}%"></i></div></div>`;
   }).join('');
-  return `<div class="glass card"><div class="ctitle"><b>Product-wise quantity</b><span>vs previous ${rp.mode}</span></div>${rows||'<div class="mut c">No sales to compare</div>'}</div>`;
+  return `<div class="glass card"><div class="ctitle"><b>Product-wise compare</b><span>vs previous ${rp.mode}</span></div>${rows||'<div class="mut c">No sales to compare</div>'}</div>`;
 }
 function viewReports(){
   const k=pkey(),S=db.sales,cur=S.filter(s=>s.date.startsWith(k));
-  const amt=sum(cur,'total');
-  const tp={};cur.forEach(s=>{tp[s.pname]=(tp[s.pname]||0)+s.total});
-  const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const us=[...new Set(S.map(s=>s.unit))];
+  const mb=metricBar(us,'Quantity');
+  const val=s=>rq.m==='qty'?(s.unit===rq.u?s.qty:0):s.total;
+  const tr=trend(S,val),trT=sum(tr,'v'),amt=sum(cur,'total');
+  const tp={};cur.forEach(s=>{tp[s.pname]=(tp[s.pname]||0)+val(s)});
+  const top=Object.entries(tp).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const mx={};db.products.forEach(p=>{mx[p.unit]=Math.max(mx[p.unit]||0,p.qty)});
   const sm={};cur.forEach(s=>{sm[s.unit]=(sm[s.unit]||0)+s.qty});
   const soldStr=Object.keys(sm).length?Object.entries(sm).map(x=>qn(x[1])+' '+esc(x[0])).join(' · '):'0';
@@ -849,10 +992,11 @@ function viewReports(){
     <div class="glass kpi"><span>Quantity sold</span><b class="stk">${soldStr}</b></div>
     <div class="glass kpi"><span>Total stock</span><b class="stk">${stockStr()}</b></div></div>
   ${cmpCard(S,sellMetrics)}
+  ${mb}
   ${prodCmp()}
-  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${money(amt)}</span></div>${barChart(trend(S,s=>s.total))}</div>
-  <div class="glass card"><div class="ctitle"><b>Top products</b><span>${klabel(k)}</span></div>
-    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No sales in this period</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${mfmt(trT)}</span></div>${barChart(tr)}</div>
+  <div class="glass card"><div class="ctitle"><b>Top products</b><span>${klabel(k)}${rq.m==='qty'?' · '+esc(rq.u):''}</span></div>
+    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${mfmt(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No sales in this period</div>'}</div>
   <div class="glass card"><div class="ctitle"><b>Current stock</b><span>${db.products.length} items</span></div>
     ${db.products.length?db.products.map(p=>`<div class="trow"><div><span>${esc(p.name)}</span><b class="${p.qty<=0?'neg':''}">${qn(p.qty)} ${esc(p.unit)}</b></div><div class="bar"><i style="width:${p.qty>0?Math.max(p.qty/(mx[p.unit]||1)*100,3):0}%"></i></div></div>`).join(''):'<div class="mut c">No products yet</div>'}</div>
   <div class="glass card"><div class="ctitle"><b>Sales records</b><span>${cur.length}</span></div>
@@ -991,12 +1135,14 @@ function parcheMetrics(l){
 }
 function parcheReports(){
   const L=plist(),k=pkey(),cur=L.filter(b=>b.date.startsWith(k));
+  const mb=metricBar(['Kg'],'Weight');
+  const tr=trend(L,b=>rq.m==='qty'?b.kg:b.total),trT=sum(tr,'v');
   const kg=sum(cur,'kg'),amt=sum(cur,'total'),avg=kg?amt/kg:0;
   const bc={};PCN.forEach(n=>bc[n]={kg:0,amt:0});
   cur.forEach(b=>b.colors.forEach(c=>{if(bc[c.name]){bc[c.name].kg+=c.kg;bc[c.name].amt+=c.kg*c.rate}}));
   const items=PCN.map(n=>({name:n,v:bc[n].kg,c:PC[n]})).filter(x=>x.v>0);
   const kgT=sum(items,'v');
-  const tp={};cur.forEach(b=>{tp[b.party]=(tp[b.party]||0)+b.total});
+  const tp={};cur.forEach(b=>{tp[b.party]=(tp[b.party]||0)+(rq.m==='qty'?b.kg:b.total)});
   const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
   return `${periodBar()}
   <div class="kpis">
@@ -1005,13 +1151,14 @@ function parcheReports(){
     <div class="glass kpi"><span>Total amount</span><b data-cu="${amt}" data-f="c">${compact(amt)}</b></div>
     <div class="glass kpi"><span>Avg rate / Kg</span><b data-cu="${avg}" data-f="m">${money(avg)}</b></div></div>
   ${cmpCard(L,parcheMetrics)}
-  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${money(amt)}</span></div>${barChart(trend(L,b=>b.total))}</div>
+  ${mb}
+  <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>${mfmt(trT)}</span></div>${barChart(tr)}</div>
   <div class="glass card"><div class="ctitle"><b>Weight by color</b><span>${klabel(k)}</span></div>
     ${kgT?`<div class="donutwrap">${donut(items,kgT,'Total Kg')}<div class="legend">${items.map(x=>`<div><i style="background:${x.c}"></i><u>${x.name}</u><em>${Math.round(x.v/kgT*100)}%</em></div>`).join('')}</div></div>`:'<div class="mut c">No parches in this period</div>'}</div>
   <div class="glass card"><div class="ctitle"><b>Color-wise summary</b><span>${klabel(k)}</span></div>
     ${PCN.map(n=>`<div class="lrow"><span class="row" style="gap:8px"><span class="dot" style="background:${PC[n]}"></span><b>${n}</b></span><span class="mut sm">${qn(bc[n].kg)} Kg · avg ${bc[n].kg?money(bc[n].amt/bc[n].kg):'0.00'}</span><b>${money(bc[n].amt)}</b></div>`).join('')}</div>
-  <div class="glass card"><div class="ctitle"><b>Top parties</b><span>${klabel(k)}</span></div>
-    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${money(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No parches in this period</div>'}</div>
+  <div class="glass card"><div class="ctitle"><b>Top parties</b><span>${klabel(k)}${rq.m==='qty'?' · Kg':''}</span></div>
+    ${top.length?top.map(t=>`<div class="trow"><div><span>${esc(t[0])}</span><b>${mfmt(t[1])}</b></div><div class="bar"><i style="width:${Math.max(t[1]/top[0][1]*100,4)}%"></i></div></div>`).join(''):'<div class="mut c">No parches in this period</div>'}</div>
   <div class="glass card"><div class="ctitle"><b>Parche records</b><span>${cur.length}</span></div>
     ${recs(cur,b=>`<div class="lrow"><div class="grow"><b class="nm" style="font-size:14px">${esc(b.party)}</b><div class="mut sm">${fmtDate(b.date)} · ${b.colors.map(c=>c.name).join(', ')} · ${qn(b.kg)} Kg</div></div><b>${money(b.total)}</b></div>`)}</div>`;
 }
@@ -1061,8 +1208,6 @@ function delOther(id){
     leaveThen(el,()=>{db.others=db.others.filter(x=>x.id!==id);save();still=true;render();toast('Entry deleted')});
   }
 }
-
-/* ---- add / edit entry page ---- */
 const newItem=()=>({id:uid(),name:'',qty:'',unit:'Kg',rate:''});
 function viewOAdd(id){
   const e=id&&db.others.find(x=>x.id===id);
@@ -1164,8 +1309,6 @@ function saveOther(){
   else db.others.push(rec);
   ef=null;save();toast(eid?'Entry updated':'Entry saved');back();
 }
-
-/* ---- others reports ---- */
 const qtyOf=(l,u)=>sum(l,e=>sum(e.items.filter(i=>i.unit===u),'qty'));
 function otherMetrics(l){
   const S=l.filter(e=>e.type==='sell'),B=l.filter(e=>e.type==='buy'),s=sum(S,'total'),b=sum(B,'total');
@@ -1179,10 +1322,33 @@ function otherMetrics(l){
     ...us.map(u=>({l:'Bought quantity ('+esc(u)+')',v:qtyOf(B,u),f:'u:'+u}))
   ];
 }
+function itemCmp(){
+  const k=pkey(),pk=shiftKey(k,-1);
+  const agg=pre=>{
+    const m={};
+    db.others.filter(e=>e.date.startsWith(pre)).forEach(e=>e.items.forEach(i=>{
+      const x=i.name.trim().toLowerCase()+'|'+i.unit;
+      const o=m[x]=m[x]||{n:i.name,u:i.unit,sq:0,bq:0,t:0};
+      if(e.type==='sell')o.sq+=i.qty;else o.bq+=i.qty;
+      o.t+=i.qty*i.rate;
+    }));
+    return m;
+  };
+  const A=agg(k),B=agg(pk);
+  const keys=[...new Set([...Object.keys(A),...Object.keys(B)])].sort((x,y)=>((A[y]||{}).t||0)-((A[x]||{}).t||0)).slice(0,10);
+  const rows=keys.map(x=>{
+    const a=A[x]||{sq:0,bq:0},b=B[x]||{sq:0,bq:0},m=A[x]||B[x],u=esc(m.u),f=v=>qn(v)+' '+u;
+    return `<div class="cm"><div class="cml">${esc(m.n)}</div>${(a.sq||b.sq)?cmpLine('Sold',a.sq,b.sq,f):''}${(a.bq||b.bq)?cmpLine('Bought',a.bq,b.bq,f):''}</div>`;
+  }).join('');
+  return `<div class="glass card"><div class="ctitle"><b>Item-wise quantity compare</b><span>vs previous ${rp.mode}</span></div>${rows||'<div class="mut c">No entries to compare</div>'}</div>`;
+}
 function otherReports(){
   const L=db.others,k=pkey(),cur=L.filter(e=>e.date.startsWith(k));
   const S=cur.filter(e=>e.type==='sell'),B=cur.filter(e=>e.type==='buy');
   const sv=sum(S,'total'),bv=sum(B,'total'),net=sv-bv;
+  const us=[...new Set(L.flatMap(e=>e.items.map(i=>i.unit)))];
+  const mb=metricBar(us,'Quantity');
+  const ov=e=>rq.m==='qty'?sum(e.items.filter(i=>i.unit===rq.u),'qty'):e.total;
   const items={};
   cur.forEach(e=>e.items.forEach(i=>{
     const x=i.name.trim().toLowerCase()+'|'+i.unit;
@@ -1200,8 +1366,10 @@ function otherReports(){
     <div class="glass kpi"><span>Net (sold − bought)</span><b class="${net<0?'neg':'amt2'}" data-cu="${net}" data-f="c">${compact(net)}</b></div>
     <div class="glass kpi"><span>Entries</span><b data-cu="${cur.length}" data-f="n">${cur.length}</b></div></div>
   ${cmpCard(L,otherMetrics)}
+  ${mb}
+  ${itemCmp()}
   <div class="glass card"><div class="ctitle"><b>${trendTitle()}</b><span>Sold vs Bought</span></div>
-    <div class="lg"><span><i style="background:#10b981"></i>Sold ${money(sv)}</span><span><i style="background:#f97316"></i>Bought ${money(bv)}</span></div>${barChart2(trend2(L))}</div>
+    <div class="lg"><span><i style="background:#10b981"></i>Sold ${mfmt(sum(S,ov))}</span><span><i style="background:#f97316"></i>Bought ${mfmt(sum(B,ov))}</span></div>${barChart2(trend2(L,ov))}</div>
   <div class="glass card"><div class="ctitle"><b>Sold vs Bought</b><span>${klabel(k)}</span></div>
     ${dT?`<div class="donutwrap">${donut(dn,dT,'Traded')}<div class="legend">${dn.map(x=>`<div><i style="background:${x.c}"></i><u>${x.name}</u><em>${Math.round(x.v/dT*100)}%</em></div>`).join('')}</div></div>`:'<div class="mut c">No entries in this period</div>'}</div>
   <div class="glass card"><div class="ctitle"><b>Item summary</b><span>${klabel(k)}</span></div>
@@ -1214,6 +1382,8 @@ function otherReports(){
 
 applyTheme();
 render();
+setTimeout(runAuto,5000);
+setTimeout(()=>{if(hasNative()&&hasData()&&Date.now()-(+lsGet('inv_lastexp')||0)>7*864e5)toast('Tip: Menu → Backup & Restore → save a backup file')},2600);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
