@@ -221,7 +221,11 @@ class MainActivity : Activity() {
                 web.evaluateJavascript(js, null)
             }
         } else if (requestCode == 103) {
-            fileCb?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data))
+            val picked = mutableListOf<Uri>()
+            val clip = data?.clipData
+            if (clip != null) for (n in 0 until clip.itemCount) picked.add(clip.getItemAt(n).uri)
+            else uri?.let { picked.add(it) }
+            fileCb?.onReceiveValue(if (resultCode == RESULT_OK && picked.isNotEmpty()) picked.toTypedArray() else null)
             fileCb = null
         }
     }
