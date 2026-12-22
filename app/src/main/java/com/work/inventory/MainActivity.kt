@@ -19,13 +19,53 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import org.json.JSONObject
+import android.graphics.BitmapFactory
+import android.util.Base64
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var pendingJson: String? = null
     private var fileCb: ValueCallback<Array<Uri>>? = null
 
+    // Joins text pieces that sit on the same notebook row, left to right
+    private fun rows(t: Text): String {
+        val lines = t.textBlocks.flatMap { it.lines }
+            .filter { it.boundingBox != null }
+            .sortedBy { it.boundingBox!!.centerY() }
+        val out = mutableListOf<MutableList<Text.Line>>()
+        for (l in lines) {
+            val b = l.boundingBox!!
+            val last = out.lastOrNull()
+            if (last != null && b.centerY() - last[0].boundingBox!!.centerY() < b.height() * 0.6) last.add(l)
+            else out.add(mutableListOf(l))
+        }
+        return out.joinToString("\n") { r ->
+            r.sortedBy { it.boundingBox!!.left }.joinToString(" ") { it.text }
+        }
+    }
+
     inner class Bridge {
+        @JavascriptInterface
+        fun ocr(b64: String) {
+            fun send(s: String) = runOnUiThread {
+                web.evaluateJavascript("window.onOcr(" + JSONObject.quote(s) + ")", null)
+            }
+            try {
+                val bytes = Base64.decode(b64, Base64.DEFAULT)
+                val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+                    .process(InputImage.fromBitmap(bmp, 0))
+                    .addOnSuccessListener { send(rows(it)) }
+                    .addOnFailureListener { send("") }
+            } catch (e: Exception) {
+                send("")
+            }
+        }
+
         @JavascriptInterface
         fun bars(top: String, bottom: String, darkIcons: Boolean) {
             runOnUiThread {
