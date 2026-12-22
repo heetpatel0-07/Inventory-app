@@ -14,6 +14,7 @@ import android.provider.MediaStore
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.JsResult
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -22,6 +23,7 @@ import org.json.JSONObject
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var pendingJson: String? = null
+    private var fileCb: ValueCallback<Array<Uri>>? = null
 
     inner class Bridge {
         @JavascriptInterface
@@ -128,6 +130,26 @@ class MainActivity : Activity() {
                     .show()
                 return true
             }
+
+            override fun onShowFileChooser(
+                webView: WebView?,
+                callback: ValueCallback<Array<Uri>>?,
+                params: FileChooserParams?
+            ): Boolean {
+                fileCb?.onReceiveValue(null)
+                fileCb = callback
+                val i = Intent(Intent.ACTION_GET_CONTENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE)
+                i.type = "image/*"
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                return try {
+                    startActivityForResult(Intent.createChooser(i, "Choose photos"), 103)
+                    true
+                } catch (e: Exception) {
+                    fileCb = null
+                    false
+                }
+            }
         }
         web.loadUrl("file:///android_asset/index.html")
     }
@@ -158,6 +180,9 @@ class MainActivity : Activity() {
                 val js = if (text != null) "window.onRestoreData(" + JSONObject.quote(text) + ")" else "window.onRestoreData(null)"
                 web.evaluateJavascript(js, null)
             }
+        } else if (requestCode == 103) {
+            fileCb?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data))
+            fileCb = null
         }
     }
 
