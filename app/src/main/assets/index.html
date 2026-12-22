@@ -603,7 +603,7 @@ function normDate(s){
   let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
   if(m)return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);
   m=/^(\d{1,2})-(\d{1,2})(?:-(\d{2,4}))?$/.exec(s);
-  if(m){let y=m[3]?+m[3]:new Date().getFullYear();if(y<100)y+=2000;return y+'-'+pad(+m[2])+'-'+pad(+m[1])}
+  if(m){if(+m[1]<1||+m[1]>31||+m[2]<1||+m[2]>12)return '';let y=m[3]?+m[3]:new Date().getFullYear();if(y<100)y+=2000;return y+'-'+pad(+m[2])+'-'+pad(+m[1])}
   return '';
 }
 const nr=o=>({id:uid(),on:true,dest:o.dest||imp.dest,date:o.date||today(),party:o.party||'',w:o.w?String(o.w):'',c:o.c?String(o.c):'',b:o.b?String(o.b):'',note:o.note||'',warn:o.warn||''});
@@ -694,7 +694,7 @@ const ocr=b64=>new Promise(res=>{ocrDone=res;Android.ocr(b64)});
 function parseOcr(text){
   const out=[];let sec='',last='';
   text.split('\n').forEach(line=>{
-    let t=line.trim();
+    let t=line.trim().replace(/(\d),(?=\d{3}\b)/g,'$1');
     const h=/\b(box|grinding|sell|buy)\b/i.exec(t);
     if(h){sec=h[1].toLowerCase();t=t.replace(h[0],' ')}
     let d='';
