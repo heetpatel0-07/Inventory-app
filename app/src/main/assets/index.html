@@ -591,7 +591,7 @@ function viewBackup(){
 }
 
 /* ======================= IMPORT ENTRIES ======================= */
-const DEST=[['grinding','Grinding'],['box','Box'],['sell','Sell (Others)'],['buy','Buy (Others)']];
+const DEST=[['grinding','Grinding'],['box','Box'],['sale','Sell'],['sell','Sell (Others)'],['buy','Buy (Others)']];
 const imp={rows:[],dest:'sell',key:lsGet('inv_key')||'',busy:false,msg:'',rate:{White:'',Color:'',Black:''},rinit:false};
 const lastRate=n=>{
   const l=[...db.patches,...db.box].sort((a,b)=>b.date.localeCompare(a.date));
@@ -616,8 +616,7 @@ function viewImport(){
     <div class="mut sm" style="margin-top:2px">Used for rows that do not say. You can change every row below.</div>
     <div class="chips" id="idest">${DEST.map(d=>`<button class="chip ${d[0]===imp.dest?'on':''}" data-d="${d[0]}" onclick="setDest('${d[0]}')">${d[1]}</button>`).join('')}</div></div>
   <div class="glass card"><div class="sec">Scan notebook photos</div>
-    <div class="mut sm" style="margin:4px 0 4px">The AI reads every row. You check them below before saving. Needs internet and your own Anthropic API key.</div>
-    <label>API key</label><input class="in" type="password" placeholder="sk-ant-..." value="${esc(imp.key)}" oninput="imp.key=this.value;lsSet('inv_key',this.value.trim())" autocomplete="off">
+    <div class="mut sm" style="margin:4px 0 4px">Reads on your phone. No API key, no internet. Handwriting can be misread, so check every row.</div>
     <button class="cta" style="margin:14px 0 0" onclick="$('#ifile').click()">Choose photos</button>
     <input type="file" id="ifile" accept="image/*" multiple hidden onchange="scanPhotos(this.files);this.value=''">
     <div class="mut sm" id="imsg" style="margin-top:10px">${esc(imp.msg)}</div></div>
@@ -661,7 +660,7 @@ function readPasted(){
   lines.forEach(line=>{
     const p=line.split('|').map(x=>x.trim());
     let dest=imp.dest;
-    if(['grinding','box','sell','buy'].includes((p[0]||'').toLowerCase()))dest=p.shift().toLowerCase();
+    if(['grinding','box','sale','sell','buy'].includes((p[0]||'').toLowerCase()))dest=p.shift().toLowerCase();
     const o={dest,date:normDate(p.shift()),party:p.shift()||'',note:'',warn:''};
     p.forEach(t=>{
       const m=/^([WCB])\s*([\d.]+)$/i.exec(t);
@@ -689,43 +688,41 @@ function shrink(file){
     img.src=u;
   });
 }
-async function askClaude(b64){
-  const y=new Date().getFullYear();
-  const prompt='You are reading a photo of a handwritten notebook page from a plastic recycling business in India. Extract EVERY entry (row) and answer with ONLY JSON, no other text:\n'
-  +'{"entries":[{"section":"grinding|box|sell|buy|","date":"YYYY-MM-DD","party":"","white":null,"color":null,"black":null,"note":"","warn":""}]}\n'
-  +'Rules:\n- Numbers are kilograms. white/color/black hold the kg for that colour (null if none).\n'
-  +'- Dates are DAY-MONTH(-YEAR): 5-12-26 means 2026-12-05. Year 26 means 2026. If there is no year use '+y+'.\n'
-  +'- A page or block headed "box" gives section "box"; headed "grinding" gives "grinding". Otherwise use "".\n'
-  +'- If a row lists colours and gives a number for each (for example "white, color" with "2475, 365" below), give each colour its number in order. If several colours are listed but no split is written, put the whole weight in the first colour and set warn to "colour split not written".\n'
-  +'- Ignore struck-through text. If a value is overwritten, use the new value.\n'
-  +'- party is the name written for that row. Keep the spelling and capitalise the first letter. Use "" if none.\n'
-  +'- If something is hard to read, give your best guess and explain briefly in warn.';
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':imp.key.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:MODEL,max_tokens:6000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})});
-  const j=await r.json();
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('Error '+r.status));
-  const txt=(j.content||[]).map(x=>x.text||'').join('');
-  const m=/\{[\s\S]*\}/.exec(txt);
-  if(!m)throw new Error('No data in the answer');
-  const o=JSON.parse(m[0]);
-  return (o.entries||[]).map(e=>{
-    const d=normDate(e.date);
-    return {dest:['grinding','box','sell','buy'].includes(e.section)?e.section:imp.dest,date:d,party:e.party||'',w:e.white,c:e.color,b:e.black,note:e.note||'',warn:(e.warn||'')+(d?'':' Date unclear — check it')};
+let ocrDone=null;
+window.onOcr=t=>{if(ocrDone)ocrDone(t)};
+const ocr=b64=>new Promise(res=>{ocrDone=res;Android.ocr(b64)});
+function parseOcr(text){
+  const out=[];let sec='',last='';
+  text.split('\n').forEach(line=>{
+    let t=line.trim();
+    const h=/\b(box|grinding|sell|buy)\b/i.exec(t);
+    if(h){sec=h[1].toLowerCase();t=t.replace(h[0],' ')}
+    let d='';
+    const m=/\b\d{1,2}\s*[-\/.]\s*\d{1,2}(\s*[-\/.]\s*\d{2,4})?\b/.exec(t);
+    if(m){d=normDate(m[0].replace(/\s/g,''));t=t.replace(m[0],' ');if(d)last=d}
+    const cols=[];
+    t=t.replace(/\b(white|colou?r|black)\b/gi,x=>{cols.push(x[0].toLowerCase()==='w'?'w':x[0].toLowerCase()==='c'?'c':'b');return ' '});
+    const nums=(t.match(/\d+(\.\d+)?/g)||[]).map(Number).filter(n=>n>=10);
+    if(!nums.length)return;
+    const party=t.replace(/\d+(\.\d+)?|kgs?\b|[^A-Za-z ]/gi,' ').replace(/\s+/g,' ').trim();
+    const o={dest:sec||imp.dest,date:d||last,party,w:'',c:'',b:'',note:'',warn:'Read as: '+line.trim()};
+    const keys=cols.length?cols:['w'];
+    nums.forEach((n,i)=>{const k=keys[Math.min(i,keys.length-1)];o[k]=(+o[k]||0)+n});
+    out.push(o);
   });
+  return out;
 }
 async function scanPhotos(files){
   const fl=[...files];
-  if(!fl.length)return;
-  if(!imp.key.trim())return toast('Paste your API key first');
-  if(imp.busy)return;
+  if(!fl.length||imp.busy)return;
   imp.busy=true;let n=0;
   for(let i=0;i<fl.length;i++){
     setMsg('Reading photo '+(i+1)+' of '+fl.length+'…');
     try{
-      const rows=await askClaude(await shrink(fl[i]));
-      rows.forEach(o=>{imp.rows.push(nr(o));n++});
+      const text=await ocr(await shrink(fl[i]));
+      parseOcr(text).forEach(o=>{imp.rows.push(nr(o));n++});
       drawImp();
-    }catch(e){setMsg('Photo '+(i+1)+' failed: '+(e.message||e));toast('Could not read photo '+(i+1));await new Promise(r=>setTimeout(r,1800))}
+    }catch(e){setMsg('Photo '+(i+1)+' failed');toast('Could not read photo '+(i+1))}
   }
   imp.busy=false;
   setMsg(n?n+' entries found. Check them below.':'No entries found. Try a clearer photo.');
@@ -743,10 +740,24 @@ function doImport(){
     if(!cols.length)return toast('Enter Kg for '+party);
     prep.push({r,party,cols});
   }
+  const less=prep.some(x=>x.r.dest==='sale')&&confirm('Also subtract Sell entries from product stock?');
   let add=0,dup=0;
   const done=new Set();
   prep.forEach(({r,party,cols})=>{
     const kg=sum(cols,'kg'),total=sum(cols,c=>c.kg*c.rate),p=party.toLowerCase(),d=r.dest;
+    if(d==='sale'){
+      let n=0;
+      cols.forEach(c=>{
+        let pr=db.products.find(x=>x.name.trim().toLowerCase()===c.name.toLowerCase());
+        if(!pr){pr={id:uid(),name:c.name,desc:'',price:c.rate,qty:0,unit:'Kg'};db.products.push(pr)}
+        const price=c.rate||pr.price;
+        if(db.sales.some(x=>x.pid===pr.id&&x.date===r.date&&x.buyer.trim().toLowerCase()===p&&Math.abs(x.qty-c.kg)<.01))return;
+        if(less)pr.qty=num(pr.qty-c.kg);
+        db.sales.push({id:uid(),pid:pr.id,pname:pr.name,unit:pr.unit,qty:c.kg,price,total:c.kg*price,buyer:party,vehicle:'',date:r.date});
+        n++;
+      });
+      n?add++:dup++;done.add(r.id);return;
+    }
     const isP=d==='grinding'||d==='box';
     const L=isP?(d==='box'?db.box:db.patches):db.others;
     const same=isP?L.some(b=>b.date===r.date&&b.party.trim().toLowerCase()===p&&Math.abs(b.kg-kg)<.01)
